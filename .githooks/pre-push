@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+
+tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/all-the-go-push.XXXXXX")
+trap 'rm -rf "$tmp_dir"' EXIT
+trap 'exit 1' HUP INT TERM
+
+# Git ส่ง refs ทาง stdin; ตรวจ commit ที่จะ push และตรวจ SHA เดียวกันครั้งเดียว
+while read -r local_ref local_oid _; do
+	[ "$local_ref" != '(delete)' ] || continue
+	commit=$(git rev-parse --verify --quiet "$local_oid^{commit}") || continue
+	snapshot="$tmp_dir/$commit"
+	[ ! -d "$snapshot" ] || continue
+
+	mkdir "$snapshot"
+	git archive --format=tar --output="$tmp_dir/source.tar" "$commit"
+	tar -xf "$tmp_dir/source.tar" -C "$snapshot"
+
+	printf 'กำลังตรวจ %s (%s) ด้วย go test, go vet และ go build...\n' "$local_ref" "$commit"
+	(
+		cd "$snapshot"
+		export GOWORK=off
+		go test ./...
+		go vet ./...
+		go build ./...
+	) </dev/null
+done

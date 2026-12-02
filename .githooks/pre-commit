@@ -1,0 +1,44 @@
+#!/bin/sh
+set -eu
+
+tmp_dir=$(mktemp -d "${TMPDIR:-/tmp}/all-the-go-commit.XXXXXX")
+trap 'rm -rf "$tmp_dir"' EXIT
+trap 'exit 1' HUP INT TERM
+
+git diff --cached --name-only -z --diff-filter=ACMR -- '*.go' > "$tmp_dir/files"
+if [ ! -s "$tmp_dir/files" ]; then
+	exit 0
+fi
+
+format_staged() {
+	xargs -0 -n 1 sh -c '
+		tmp_dir=$1
+		mode=$2
+		file=$3
+		git show ":$file" > "$tmp_dir/staged.go" || exit 1
+		gofmt "$tmp_dir/staged.go" > "$tmp_dir/formatted.go" || exit 1
+		if cmp -s "$tmp_dir/staged.go" "$tmp_dir/formatted.go"; then
+			exit 0
+		fi
+		if [ -L "$file" ] || [ ! -f "$file" ] || ! cmp -s "$file" "$tmp_dir/staged.go"; then
+			printf "ไม่สามารถ format อัตโนมัติ: %s ต่างจากไฟล์ที่ stage หรือไม่ใช่ไฟล์ปกติ\n" "$file" >&2
+			exit 1
+		fi
+		if [ "$mode" = write ]; then
+			cat "$tmp_dir/formatted.go" > "$file" || exit 1
+			git --literal-pathspecs add -- "$file" || exit 1
+			printf "จัด format และ stage แล้ว: %s\n" "$file"
+		fi
+	' sh "$tmp_dir" "$1" < "$tmp_dir/files"
+}
+
+# ตรวจทุกไฟล์ก่อนแก้ เพื่อรักษางานที่ยังไม่ได้ stage
+if ! format_staged check; then
+	printf 'จัดการไฟล์ที่ระบุ แล้วลอง commit อีกครั้ง\n' >&2
+	exit 1
+fi
+format_staged write
+
+# เหมือน Thart: vet ตรวจ package จาก working tree
+printf 'กำลังตรวจ Go code ด้วย go vet...\n'
+go vet ./...

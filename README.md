@@ -71,6 +71,13 @@ curl http://127.0.0.1:8080/
 - [internal/middleware](internal/middleware): JSON panic recovery
 - [internal/server](internal/server): HTTP timeouts และ graceful shutdown
 
+## Git hooks
+
+รัน `sh scripts/install-hooks.sh` ครั้งเดียวหลัง clone เพื่อตั้ง hooks สำหรับ repository นี้
+
+- [pre-commit](.githooks/pre-commit) จัดรูปแบบไฟล์ Go ที่ stage ด้วย `gofmt` และรัน `go vet ./...` ถ้าไฟล์ที่ต้องจัดรูปแบบมีการแก้ไขนอก stage จะหยุดโดยไม่เขียนทับ
+- [pre-push](.githooks/pre-push) รัน `go test ./...`, `go vet ./...` และ `go build ./...` กับ commit ที่จะ push ถ้าขั้นตอนไหนไม่ผ่าน Git จะหยุด push
+
 ## ตรวจสอบ
 
 ```sh
