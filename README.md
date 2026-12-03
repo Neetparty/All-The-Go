@@ -1,53 +1,68 @@
 # All-The-Go
 
-Gin API สำหรับ Hello World พร้อม PostgreSQL connection pool ผ่าน pgx v5
+A small Go API built with Gin and a PostgreSQL connection pool using pgx v5.
+It serves a JSON Hello World response at `GET /`.
 
-## รัน API
+## Local development
 
-ใช้ Go ตาม [go.mod](go.mod) และ PostgreSQL ที่สร้าง database ไว้แล้ว ตั้งค่าจาก [.env.example](.env.example):
+Use the Go version in [go.mod](go.mod) and an existing PostgreSQL database.
+Copy [.env.example](.env.example), then update `DATABASE_URL` in `.env` to
+match your database.
 
 ```sh
 cp .env.example .env
-# แก้ DATABASE_URL ใน .env ให้ตรงกับ PostgreSQL ของคุณก่อนรัน
+# Edit DATABASE_URL in .env before running the commands below.
 set -a
-source .env
+. ./.env
 set +a
 go run ./cmd/app
 ```
 
-เปลี่ยน address หรือเปิด release mode:
+The API listens on `127.0.0.1:8080` by default. To change the address or run Gin
+in release mode:
 
 ```sh
 GIN_MODE=release go run ./cmd/app -addr 127.0.0.1:8081
 ```
 
-ใช้ VS Code task **All-The-Go: API** ได้เช่นกัน
+The app reads environment variables and does not load `.env` automatically.
+If you use the VS Code task **All-The-Go: API**, make sure its environment has
+`DATABASE_URL` set.
 
-แอปอ่าน environment variables โดยตรง ไม่ได้โหลด `.env` อัตโนมัติ หากรันผ่าน VS Code task ให้ตั้ง environment ของ task ด้วย
+## Docker
 
-## รันด้วย Docker
-
-ตั้ง `DATABASE_URL` ใน shell เหมือนตอนรัน API ข้างต้น โดยใช้ hostname ที่ container เข้าถึงได้ เช่น `host.docker.internal` สำหรับ PostgreSQL บนเครื่อง host เมื่อใช้ Docker Desktop บน macOS ถ้า PostgreSQL อยู่ใน container ให้ใช้ชื่อ service ใน URL และเพิ่ม `--network` ให้แอปเข้า network เดียวกัน
+The [Dockerfile](Dockerfile) builds the Go binary and runs it as a non-root user
+on Alpine. Export `DATABASE_URL` as shown above, using a hostname the container
+can reach. For PostgreSQL on a macOS host with Docker Desktop, use
+`host.docker.internal`. If PostgreSQL runs in another container, use its service
+name in the URL and pass `--network` to join the same Docker network.
 
 ```sh
 docker build -t all-the-go .
 docker run --rm -p 127.0.0.1:8080:8080 -e DATABASE_URL -e DB_STARTUP_TIMEOUT all-the-go
 ```
 
-ส่งค่าฐานข้อมูลตอน `docker run` โดยไม่รวม `.env` ใน image
+Database settings are passed at runtime. The image does not include `.env`.
 
-## PostgreSQL config
+## PostgreSQL configuration
 
-| ตัวแปร | หน้าที่ |
-| --- | --- |
-| `DATABASE_URL` | จำเป็นต้องระบุ connection string พร้อม credentials, database และ SSL/pool options |
-| `DB_STARTUP_TIMEOUT` | เวลาสูงสุดในการตรวจ connection ตอนเริ่มโปรแกรม ค่าเริ่มต้น `5s` |
+| Variable             | Purpose                                                              |
+| -------------------- | -------------------------------------------------------------------- |
+| `DATABASE_URL`       | Required PostgreSQL connection string with TLS and pool options.     |
+| `DB_STARTUP_TIMEOUT` | Time limit for checking the connection at startup. Defaults to `5s`. |
 
-ตัวอย่างกำหนด pool สูงสุด 10 connections, ขั้นต่ำ 0, lifetime `1h`, idle time `30m` และ connect timeout 5 วินาทีไว้ใน connection string แล้ว ดู options เพิ่มเติมใน [pgxpool documentation](https://pkg.go.dev/github.com/jackc/pgx/v5/pgxpool#ParseConfig)
+The example connection string sets a maximum of 10 connections, a minimum of
+zero, a lifetime of `1h`, an idle timeout of `30m`, and a connection timeout of
+five seconds. See the [pgxpool documentation](https://pkg.go.dev/github.com/jackc/pgx/v5/pgxpool#ParseConfig)
+for the available options.
 
-Server จะสร้าง pool หนึ่งชุดและ `Ping` PostgreSQL ก่อนเปิด HTTP listener หาก config หรือ connection ไม่สำเร็จ โปรแกรมจะคืน error และไม่เริ่ม HTTP server เมื่อ shutdown จะปิด pool หลัง HTTP server หยุดทำงาน Endpoint Hello World ยังตอบ JSON แบบเดิม
+The server opens one pool and pings PostgreSQL before it accepts HTTP requests.
+It exits if the configuration or connection check fails and closes the pool
+after HTTP shutdown. The Hello World handler does not query the database.
 
-`sslmode=disable` ในตัวอย่างใช้สำหรับ local development หากเชื่อมต่อฐานระยะไกลให้ตั้ง SSL ตามผู้ให้บริการ เช่น `sslmode=verify-full` พร้อม CA ที่เหมาะสม ไม่ต้องใช้ CGo หรือ PostgreSQL C client library
+The example uses `sslmode=disable` for local development. For a remote database,
+use the provider's TLS settings, such as `sslmode=verify-full` with the correct
+CA certificate. The app does not require CGo or the PostgreSQL C client library.
 
 ## Endpoint
 
@@ -55,30 +70,34 @@ Server จะสร้าง pool หนึ่งชุดและ `Ping` Postg
 curl http://127.0.0.1:8080/
 ```
 
-`GET /` ตอบ HTTP 200 พร้อม JSON:
+`GET /` returns HTTP 200 with this JSON body:
 
 ```json
-{"message":"Hello World"}
+{"message": "Hello World"}
 ```
 
-## โครงสร้าง
+## Where to make changes
 
-- [cmd/app](cmd/app): entry point และ address flag
-- [internal/config](internal/config): อ่านและตรวจ environment config
-- [internal/database](internal/database): สร้าง pgxpool และตรวจ PostgreSQL connection
-- [internal/handler](internal/handler): Hello World handler
-- [internal/router](internal/router): ลงทะเบียน route และ middleware พร้อม HTTP contract test
-- [internal/middleware](internal/middleware): JSON panic recovery
-- [internal/server](internal/server): HTTP timeouts และ graceful shutdown
+- [cmd/app](cmd/app): entry point and listen address flag.
+- [internal/config](internal/config): environment configuration and validation.
+- [internal/database](internal/database): PostgreSQL pool and connection check.
+- [internal/handler](internal/handler): Hello World handler.
+- [internal/router](internal/router): route registration and HTTP contract tests.
+- [internal/middleware](internal/middleware): JSON panic recovery.
+- [internal/server](internal/server): HTTP timeouts and graceful shutdown.
 
 ## Git hooks
 
-รัน `sh scripts/install-hooks.sh` ครั้งเดียวหลัง clone เพื่อตั้ง hooks สำหรับ repository นี้
+After cloning, run `sh scripts/install-hooks.sh` once to enable the repository's
+local Git hooks.
 
-- [pre-commit](.githooks/pre-commit) จัดรูปแบบไฟล์ Go ที่ stage ด้วย `gofmt` และรัน `go vet ./...` ถ้าไฟล์ที่ต้องจัดรูปแบบมีการแก้ไขนอก stage จะหยุดโดยไม่เขียนทับ
-- [pre-push](.githooks/pre-push) รัน `go test ./...`, `go vet ./...` และ `go build ./...` กับ commit ที่จะ push ถ้าขั้นตอนไหนไม่ผ่าน Git จะหยุด push
+- [Pre-commit](.githooks/pre-commit) formats staged Go files with `gofmt` and runs
+  `go vet ./...`. If a file needs formatting and contains unstaged edits, the
+  hook stops without overwriting them.
+- [Pre-push](.githooks/pre-push) runs `go test ./...`, `go vet ./...`, and
+  `go build ./...` against the commit being pushed. A failed check blocks the push.
 
-## ตรวจสอบ
+## Checks
 
 ```sh
 go test -race ./...
@@ -86,10 +105,12 @@ go vet ./...
 go build ./...
 ```
 
-เทสต์ config และ connection cancellation ไม่ต้องเปิด PostgreSQL สำหรับ integration test กับฐานจริง ให้กำหนด `TEST_DATABASE_URL` (ใช้ฐานทดสอบที่เข้าถึงได้):
+Configuration and connection cancellation tests do not need a running
+PostgreSQL instance. To run the integration test, set `TEST_DATABASE_URL` to a
+reachable test database:
 
 ```sh
 TEST_DATABASE_URL="$DATABASE_URL" go test -v ./internal/database
 ```
 
-เทสต์นี้ตรวจ `Ping` และ `SELECT 1` ไม่แก้ไขข้อมูลหรือ schema
+The integration test runs `Ping` and `SELECT 1` without modifying data or schema.
