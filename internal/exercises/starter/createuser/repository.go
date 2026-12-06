@@ -12,3 +12,7 @@ type Repository struct {
 func NewRepository(fixture Fixture) *Repository {
 	return &Repository{fixture: fixture}
 }
+
+func (r *Repository) CreateUser(email string) {
+	r.fixture.ExistingEmails = append(r.fixture.ExistingEmails, email)
+}

@@ -4,9 +4,10 @@ Thirty independent exercises: 6 Starter, 12 Mid, 7 Advanced, and 5 Senior.
 They use in-memory fixtures, without changing the application's existing routes
 or requiring PostgreSQL.
 
-**Progress: 1 of 30 complete.** [Cart total](starter/carttotal) calculates the
-total in satang and rejects unknown SKUs and quantities below one. All three
-fixtures pass. The other exercises still return `ErrNotImplemented`.
+**Progress: 2 of 30 complete.** [Cart total](starter/carttotal) passes all three
+fixtures. [Strict user JSON](starter/createuser) passes all five fixtures for
+valid input, missing or blank fields, unknown keys, and malformed JSON.
+The other exercises still return `ErrNotImplemented`.
 
 Each exercise has the same layout:
 
@@ -43,7 +44,7 @@ routes in the main API.
 | # | Exercise | Cases | Status |
 | --- | --- | ---: | --- |
 | 1 | [Cart total](starter/carttotal) | 3 | Complete |
-| 2 | [Strict user JSON](starter/createuser) | 5 | Not started |
+| 2 | [Strict user JSON](starter/createuser) | 5 | Complete |
 | 3 | [Product lookup](starter/productbyid) | 2 | Not started |
 | 4 | [Configuration defaults](starter/configdefaults) | 4 | Not started |
 | 5 | [Shipping fee boundaries](starter/shippingfee) | 4 | Not started |

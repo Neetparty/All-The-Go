@@ -108,11 +108,12 @@ go test -v ./internal/repository ./internal/handler
 service, repository, and test scaffolds. Each exercise includes fixtures that
 can be run without PostgreSQL or changes to the main router.
 
-[Cart total](internal/exercises/starter/carttotal) is complete and passes its
-three fixture cases. The other 29 exercises are ready to implement.
+Two exercises are complete: [Cart total](internal/exercises/starter/carttotal)
+and [Strict user JSON](internal/exercises/starter/createuser). The other 28
+exercises are ready to implement.
 
 ```sh
-go test -v ./internal/exercises/starter/carttotal
+go test -v ./internal/exercises/starter/carttotal ./internal/exercises/starter/createuser
 ```
 
 ## Git hooks
