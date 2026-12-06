@@ -3,6 +3,7 @@ package productbyid
 import (
 	"context"
 	"errors"
+	"net/http"
 )
 
 var ErrNotImplemented = errors.New("exercise not implemented")
@@ -29,5 +30,18 @@ func NewService(repo *Repository) *Service {
 // TODO: Look up a product by the ID supplied by GET /products/{id}. Return the product
 // or a JSON-ready error and status.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
-	return Output{}, ErrNotImplemented
+	product, err := s.repo.GetProductById(input.ID)
+	if err != nil {
+		return Output{
+			Status:  http.StatusNotFound,
+			Product: nil,
+			Error:   err.Error(),
+		}, nil
+	}
+
+	return Output{
+		Status:  http.StatusOK,
+		Product: &product,
+		Error:   "",
+	}, nil
 }

@@ -1,5 +1,7 @@
 package productbyid
 
+import "fmt"
+
 type Product struct {
 	ID    string `json:"id"`
 	Name  string `json:"name"`
@@ -16,4 +18,20 @@ type Repository struct {
 
 func NewRepository(fixture Fixture) *Repository {
 	return &Repository{fixture: fixture}
+}
+
+func (r *Repository) GetProductById(id string) (Product, error) {
+	var product Product
+
+	for _, item := range r.fixture.Products {
+		if item.ID == id {
+			product = item
+		}
+	}
+
+	if product.ID == "" {
+		return product, fmt.Errorf("not_found")
+	}
+
+	return product, nil
 }
