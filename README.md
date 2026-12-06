@@ -76,15 +76,31 @@ curl http://127.0.0.1:8080/
 {"message": "Hello World"}
 ```
 
+## Order listing
+
+The Order repository reads sample orders from memory and can filter them by
+item name and total price. The handler returns the full list as JSON.
+`GET /orders` is registered only in the handler test; the running API still
+serves `GET /`.
+
+Run the Order tests without starting PostgreSQL:
+
+```sh
+go test -v ./internal/repository ./internal/handler
+```
+
 ## Where to make changes
 
 - [cmd/app](cmd/app): entry point and listen address flag.
 - [internal/config](internal/config): environment configuration and validation.
 - [internal/database](internal/database): PostgreSQL pool and connection check.
-- [internal/handler](internal/handler): Hello World handler.
+- [internal/dto](internal/dto): order, item, and filter types.
+- [internal/handler](internal/handler): Hello World and Order HTTP handlers.
+- [internal/repository](internal/repository): sample orders and filter logic.
 - [internal/router](internal/router): route registration and HTTP contract tests.
 - [internal/middleware](internal/middleware): JSON panic recovery.
 - [internal/server](internal/server): HTTP timeouts and graceful shutdown.
+- [internal/service](internal/service): Order listing service.
 
 ## Git hooks
 
