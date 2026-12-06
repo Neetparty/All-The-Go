@@ -1,0 +1,72 @@
+[
+  {
+    "name": "replay_then_send_live",
+    "fixture": {
+      "buffer": [
+        {
+          "id": 1,
+          "state": "created"
+        },
+        {
+          "id": 2,
+          "state": "paid"
+        },
+        {
+          "id": 3,
+          "state": "packed"
+        }
+      ],
+      "live": [
+        {
+          "id": 4,
+          "state": "shipped"
+        }
+      ]
+    },
+    "input": {
+      "last_event_id": "1"
+    },
+    "want": {
+      "status": 200,
+      "events": [
+        {
+          "id": 2,
+          "state": "paid"
+        },
+        {
+          "id": 3,
+          "state": "packed"
+        },
+        {
+          "id": 4,
+          "state": "shipped"
+        }
+      ]
+    }
+  },
+  {
+    "name": "history_was_evicted",
+    "fixture": {
+      "buffer": [
+        {
+          "id": 5,
+          "state": "created"
+        },
+        {
+          "id": 6,
+          "state": "paid"
+        },
+        {
+          "id": 7,
+          "state": "packed"
+        }
+      ]
+    },
+    "input": {
+      "last_event_id": "1"
+    },
+    "want": {
+      "status": 409
+    }
+  }
+]

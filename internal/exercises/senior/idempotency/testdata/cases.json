@@ -1,0 +1,98 @@
+[
+  {
+    "name": "concurrent_replays_and_conflicting_payload",
+    "fixture": {
+      "order_ids": [
+        "o1",
+        "o2"
+      ]
+    },
+    "input": {
+      "batches": [
+        [
+          {
+            "key": "k1",
+            "sku": "A",
+            "qty": 1
+          },
+          {
+            "key": "k1",
+            "sku": "A",
+            "qty": 1
+          }
+        ],
+        [
+          {
+            "key": "k1",
+            "sku": "A",
+            "qty": 2
+          }
+        ]
+      ]
+    },
+    "want": {
+      "responses": [
+        [
+          {
+            "status": 201,
+            "order_id": "o1"
+          },
+          {
+            "status": 201,
+            "order_id": "o1"
+          }
+        ],
+        [
+          {
+            "status": 409
+          }
+        ]
+      ],
+      "created": 1
+    }
+  },
+  {
+    "name": "different_keys_create_separate_orders",
+    "fixture": {
+      "order_ids": [
+        "o1",
+        "o2"
+      ]
+    },
+    "input": {
+      "batches": [
+        [
+          {
+            "key": "k1",
+            "sku": "A",
+            "qty": 1
+          }
+        ],
+        [
+          {
+            "key": "k2",
+            "sku": "A",
+            "qty": 1
+          }
+        ]
+      ]
+    },
+    "want": {
+      "responses": [
+        [
+          {
+            "status": 201,
+            "order_id": "o1"
+          }
+        ],
+        [
+          {
+            "status": 201,
+            "order_id": "o2"
+          }
+        ]
+      ],
+      "created": 2
+    }
+  }
+]

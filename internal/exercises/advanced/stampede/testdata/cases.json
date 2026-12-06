@@ -1,0 +1,43 @@
+[
+  {
+    "name": "one_load_per_key_without_global_blocking",
+    "fixture": {
+      "values_by_key": {
+        "p1": "v1",
+        "p2": "v2"
+      }
+    },
+    "input": {
+      "primary_key": "p1",
+      "other_key": "p2",
+      "readers": 20
+    },
+    "want": {
+      "primary_values": [
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1",
+        "v1"
+      ],
+      "primary_loads": 1,
+      "other_value": "v2",
+      "other_completed_before_release": true
+    }
+  }
+]

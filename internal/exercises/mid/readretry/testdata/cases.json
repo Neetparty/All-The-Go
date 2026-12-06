@@ -1,0 +1,86 @@
+[
+  {
+    "name": "success_on_third_attempt",
+    "fixture": {
+      "responses": [
+        {
+          "status": 503
+        },
+        {
+          "status": 503
+        },
+        {
+          "status": 200,
+          "body": "ok"
+        }
+      ]
+    },
+    "input": {
+      "path": "/products/p1"
+    },
+    "want": {
+      "status": 200,
+      "attempts": 3,
+      "body": "ok"
+    }
+  },
+  {
+    "name": "not_found_no_retry",
+    "fixture": {
+      "responses": [
+        {
+          "status": 404
+        }
+      ]
+    },
+    "input": {
+      "path": "/products/p1"
+    },
+    "want": {
+      "status": 404,
+      "attempts": 1
+    }
+  },
+  {
+    "name": "exhausted",
+    "fixture": {
+      "responses": [
+        {
+          "status": 503
+        },
+        {
+          "status": 503
+        },
+        {
+          "status": 503
+        }
+      ]
+    },
+    "input": {
+      "path": "/products/p1"
+    },
+    "want": {
+      "status": 503,
+      "attempts": 3
+    },
+    "want_error": true
+  },
+  {
+    "name": "already_canceled",
+    "fixture": {
+      "responses": [
+        {
+          "status": 200
+        }
+      ]
+    },
+    "input": {
+      "path": "/products/p1",
+      "already_canceled": true
+    },
+    "want": {
+      "attempts": 0
+    },
+    "want_error": true
+  }
+]

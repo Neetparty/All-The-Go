@@ -1,0 +1,68 @@
+[
+  {
+    "name": "supplied_id",
+    "fixture": {
+      "generated_id": "req-test",
+      "handler_status": 200
+    },
+    "input": {
+      "method": "GET",
+      "path": "/health",
+      "request_id": "req-42"
+    },
+    "want": {
+      "response_id": "req-42",
+      "handler_id": "req-42",
+      "log": {
+        "request_id": "req-42",
+        "method": "GET",
+        "path": "/health",
+        "status": 200
+      }
+    }
+  },
+  {
+    "name": "generated_id",
+    "fixture": {
+      "generated_id": "req-test",
+      "handler_status": 200
+    },
+    "input": {
+      "method": "GET",
+      "path": "/health",
+      "request_id": ""
+    },
+    "want": {
+      "response_id": "req-test",
+      "handler_id": "req-test",
+      "log": {
+        "request_id": "req-test",
+        "method": "GET",
+        "path": "/health",
+        "status": 200
+      }
+    }
+  },
+  {
+    "name": "logged_failure_status",
+    "fixture": {
+      "generated_id": "req-test",
+      "handler_status": 503
+    },
+    "input": {
+      "method": "GET",
+      "path": "/health",
+      "request_id": "req-42"
+    },
+    "want": {
+      "response_id": "req-42",
+      "handler_id": "req-42",
+      "log": {
+        "request_id": "req-42",
+        "method": "GET",
+        "path": "/health",
+        "status": 503
+      }
+    }
+  }
+]

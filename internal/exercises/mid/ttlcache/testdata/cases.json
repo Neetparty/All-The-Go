@@ -1,0 +1,38 @@
+[
+  {
+    "name": "reload_on_expiry",
+    "fixture": {
+      "values_by_key": {
+        "p1": [
+          "v1",
+          "v2"
+        ]
+      }
+    },
+    "input": {
+      "ttl_ms": 10000,
+      "reads": [
+        {
+          "key": "p1",
+          "at_ms": 0
+        },
+        {
+          "key": "p1",
+          "at_ms": 9000
+        },
+        {
+          "key": "p1",
+          "at_ms": 10000
+        }
+      ]
+    },
+    "want": {
+      "values": [
+        "v1",
+        "v1",
+        "v2"
+      ],
+      "loader_calls": 2
+    }
+  }
+]

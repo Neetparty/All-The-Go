@@ -1,0 +1,58 @@
+[
+  {
+    "name": "valid_swap_then_reject_bad_version",
+    "fixture": {
+      "initial": {
+        "timeout_ms": 100,
+        "max_attempts": 2
+      }
+    },
+    "input": {
+      "updates": [
+        {
+          "timeout_ms": 300,
+          "max_attempts": 4
+        },
+        {
+          "timeout_ms": -1,
+          "max_attempts": 5
+        }
+      ],
+      "readers": 8
+    },
+    "want": {
+      "current": {
+        "timeout_ms": 300,
+        "max_attempts": 4
+      },
+      "rejected": 1,
+      "observed_mixed": false
+    }
+  },
+  {
+    "name": "reject_preserves_initial_snapshot",
+    "fixture": {
+      "initial": {
+        "timeout_ms": 100,
+        "max_attempts": 2
+      }
+    },
+    "input": {
+      "updates": [
+        {
+          "timeout_ms": -1,
+          "max_attempts": 5
+        }
+      ],
+      "readers": 2
+    },
+    "want": {
+      "current": {
+        "timeout_ms": 100,
+        "max_attempts": 2
+      },
+      "rejected": 1,
+      "observed_mixed": false
+    }
+  }
+]

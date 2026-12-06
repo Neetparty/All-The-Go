@@ -1,0 +1,40 @@
+[
+  {
+    "name": "wrapped_not_found",
+    "fixture": {
+      "kind": "not_found",
+      "message": "read order",
+      "wrapped": true
+    },
+    "input": {},
+    "want": {
+      "status": 404,
+      "error": "not_found"
+    }
+  },
+  {
+    "name": "wrapped_conflict",
+    "fixture": {
+      "kind": "conflict",
+      "message": "update order",
+      "wrapped": true
+    },
+    "input": {},
+    "want": {
+      "status": 409,
+      "error": "conflict"
+    }
+  },
+  {
+    "name": "unexpected_error",
+    "fixture": {
+      "kind": "unexpected",
+      "message": "read config: permission denied"
+    },
+    "input": {},
+    "want": {
+      "status": 500,
+      "error": "internal_error"
+    }
+  }
+]

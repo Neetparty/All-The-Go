@@ -1,0 +1,73 @@
+[
+  {
+    "name": "ties_and_cursor_continuation",
+    "fixture": {
+      "orders": [
+        {
+          "id": "o3",
+          "created_at": 9
+        },
+        {
+          "id": "o2",
+          "created_at": 10
+        },
+        {
+          "id": "o4",
+          "created_at": 8
+        },
+        {
+          "id": "o1",
+          "created_at": 10
+        }
+      ]
+    },
+    "input": {
+      "limit": 2,
+      "pages": 2
+    },
+    "want": {
+      "status": 200,
+      "pages": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o3",
+          "o4"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "invalid_cursor",
+    "fixture": {
+      "orders": [
+        {
+          "id": "o1",
+          "created_at": 10
+        },
+        {
+          "id": "o2",
+          "created_at": 10
+        },
+        {
+          "id": "o3",
+          "created_at": 9
+        },
+        {
+          "id": "o4",
+          "created_at": 8
+        }
+      ]
+    },
+    "input": {
+      "limit": 2,
+      "pages": 1,
+      "cursor": "!invalid!"
+    },
+    "want": {
+      "status": 400
+    }
+  }
+]

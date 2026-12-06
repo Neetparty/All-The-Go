@@ -1,0 +1,29 @@
+[
+  {
+    "name": "upstream_success",
+    "fixture": {
+      "status": 200,
+      "body": "{\"name\":\"Mali\"}"
+    },
+    "input": {
+      "timeout_ms": 1000
+    },
+    "want": {
+      "status": 200,
+      "name": "Mali"
+    }
+  },
+  {
+    "name": "deadline_cancels_upstream",
+    "fixture": {
+      "wait_for_cancel": true
+    },
+    "input": {
+      "timeout_ms": 100
+    },
+    "want": {
+      "status": 504,
+      "upstream_canceled": true
+    }
+  }
+]

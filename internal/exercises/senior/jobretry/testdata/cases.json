@@ -1,0 +1,55 @@
+[
+  {
+    "name": "success_retry_and_dead_letter",
+    "fixture": {
+      "attempts_by_job": {
+        "j1": [
+          {}
+        ],
+        "j2": [
+          {
+            "error": "temporary"
+          },
+          {}
+        ],
+        "j3": [
+          {
+            "error": "first"
+          },
+          {
+            "error": "second"
+          },
+          {
+            "error": "last"
+          }
+        ]
+      }
+    },
+    "input": {
+      "jobs": [
+        "j1",
+        "j2",
+        "j3"
+      ],
+      "max_attempts": 3
+    },
+    "want": {
+      "acked": [
+        "j1",
+        "j2"
+      ],
+      "attempts_by_job": {
+        "j1": 1,
+        "j2": 2,
+        "j3": 3
+      },
+      "dead_letters": [
+        {
+          "job": "j3",
+          "attempts": 3,
+          "last_error": "last"
+        }
+      ]
+    }
+  }
+]

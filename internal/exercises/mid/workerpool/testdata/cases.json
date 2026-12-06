@@ -1,0 +1,36 @@
+[
+  {
+    "name": "out_of_order_completion",
+    "fixture": {
+      "slow_job": "A",
+      "fast_job": "B",
+      "failing_job": "C"
+    },
+    "input": {
+      "jobs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "workers": 2
+    },
+    "want": {
+      "results": [
+        {
+          "job": "A",
+          "status": "ok"
+        },
+        {
+          "job": "B",
+          "status": "ok"
+        },
+        {
+          "job": "C",
+          "status": "error"
+        }
+      ],
+      "max_active": 2,
+      "fast_before_slow": true
+    }
+  }
+]

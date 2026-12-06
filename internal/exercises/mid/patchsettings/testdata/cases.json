@@ -1,0 +1,56 @@
+[
+  {
+    "name": "empty_patch",
+    "fixture": {
+      "current": {
+        "newsletter": true,
+        "nickname": "Mali"
+      }
+    },
+    "input": {
+      "body": "{}"
+    },
+    "want": {
+      "settings": {
+        "newsletter": true,
+        "nickname": "Mali"
+      }
+    }
+  },
+  {
+    "name": "explicit_false",
+    "fixture": {
+      "current": {
+        "newsletter": true,
+        "nickname": "Mali"
+      }
+    },
+    "input": {
+      "body": "{\"newsletter\":false}"
+    },
+    "want": {
+      "settings": {
+        "newsletter": false,
+        "nickname": "Mali"
+      }
+    }
+  },
+  {
+    "name": "explicit_null",
+    "fixture": {
+      "current": {
+        "newsletter": true,
+        "nickname": "Mali"
+      }
+    },
+    "input": {
+      "body": "{\"nickname\":null}"
+    },
+    "want": {
+      "settings": {
+        "newsletter": true,
+        "nickname": null
+      }
+    }
+  }
+]

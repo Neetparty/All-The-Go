@@ -1,0 +1,56 @@
+[
+  {
+    "name": "contending_for_two_items",
+    "fixture": {
+      "stock": {
+        "SKU-A": 2
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "sku": "SKU-A",
+          "qty": 1
+        },
+        {
+          "sku": "SKU-A",
+          "qty": 1
+        },
+        {
+          "sku": "SKU-A",
+          "qty": 1
+        }
+      ]
+    },
+    "want": {
+      "succeeded": 2,
+      "insufficient": 1,
+      "stock": {
+        "SKU-A": 0
+      }
+    }
+  },
+  {
+    "name": "reject_without_decrement",
+    "fixture": {
+      "stock": {
+        "SKU-A": 2
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "sku": "SKU-A",
+          "qty": 3
+        }
+      ]
+    },
+    "want": {
+      "succeeded": 0,
+      "insufficient": 1,
+      "stock": {
+        "SKU-A": 2
+      }
+    }
+  }
+]

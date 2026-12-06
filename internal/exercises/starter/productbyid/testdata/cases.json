@@ -1,0 +1,44 @@
+[
+  {
+    "name": "existing_product",
+    "fixture": {
+      "products": {
+        "p1": {
+          "id": "p1",
+          "name": "Keyboard",
+          "price": 120000
+        }
+      }
+    },
+    "input": {
+      "id": "p1"
+    },
+    "want": {
+      "status": 200,
+      "product": {
+        "id": "p1",
+        "name": "Keyboard",
+        "price": 120000
+      }
+    }
+  },
+  {
+    "name": "missing_product",
+    "fixture": {
+      "products": {
+        "p1": {
+          "id": "p1",
+          "name": "Keyboard",
+          "price": 120000
+        }
+      }
+    },
+    "input": {
+      "id": "p9"
+    },
+    "want": {
+      "status": 404,
+      "error": "not_found"
+    }
+  }
+]

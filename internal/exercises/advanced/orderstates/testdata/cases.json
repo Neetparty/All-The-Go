@@ -1,0 +1,80 @@
+[
+  {
+    "name": "pending_pay",
+    "fixture": {
+      "status": "pending"
+    },
+    "input": {
+      "event": "pay"
+    },
+    "want": {
+      "status": "paid",
+      "conflict": false
+    }
+  },
+  {
+    "name": "paid_ship",
+    "fixture": {
+      "status": "paid"
+    },
+    "input": {
+      "event": "ship"
+    },
+    "want": {
+      "status": "shipped",
+      "conflict": false
+    }
+  },
+  {
+    "name": "paid_cancel",
+    "fixture": {
+      "status": "paid"
+    },
+    "input": {
+      "event": "cancel"
+    },
+    "want": {
+      "status": "canceled",
+      "conflict": false
+    }
+  },
+  {
+    "name": "pending_cancel",
+    "fixture": {
+      "status": "pending"
+    },
+    "input": {
+      "event": "cancel"
+    },
+    "want": {
+      "status": "canceled",
+      "conflict": false
+    }
+  },
+  {
+    "name": "pending_ship",
+    "fixture": {
+      "status": "pending"
+    },
+    "input": {
+      "event": "ship"
+    },
+    "want": {
+      "status": "pending",
+      "conflict": true
+    }
+  },
+  {
+    "name": "shipped_cancel",
+    "fixture": {
+      "status": "shipped"
+    },
+    "input": {
+      "event": "cancel"
+    },
+    "want": {
+      "status": "shipped",
+      "conflict": true
+    }
+  }
+]

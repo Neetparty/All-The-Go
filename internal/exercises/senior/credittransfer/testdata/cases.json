@@ -1,0 +1,61 @@
+[
+  {
+    "name": "opposite_directions",
+    "fixture": {
+      "balances": {
+        "A": 100,
+        "B": 100
+      }
+    },
+    "input": {
+      "batches": [
+        [
+          {
+            "from": "A",
+            "to": "B",
+            "amount": 30
+          },
+          {
+            "from": "B",
+            "to": "A",
+            "amount": 20
+          }
+        ]
+      ]
+    },
+    "want": {
+      "balances": {
+        "A": 90,
+        "B": 110
+      },
+      "succeeded": 2
+    }
+  },
+  {
+    "name": "insufficient_funds_leave_both_balances_intact",
+    "fixture": {
+      "balances": {
+        "A": 90,
+        "B": 110
+      }
+    },
+    "input": {
+      "batches": [
+        [
+          {
+            "from": "A",
+            "to": "B",
+            "amount": 1000
+          }
+        ]
+      ]
+    },
+    "want": {
+      "balances": {
+        "A": 90,
+        "B": 110
+      },
+      "rejected": 1
+    }
+  }
+]

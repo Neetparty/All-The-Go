@@ -1,0 +1,61 @@
+[
+  {
+    "name": "multiple_skus",
+    "fixture": {
+      "prices": {
+        "A": 12000,
+        "B": 7500
+      }
+    },
+    "input": {
+      "lines": [
+        {
+          "sku": "A",
+          "quantity": 2
+        },
+        {
+          "sku": "B",
+          "quantity": 1
+        }
+      ]
+    },
+    "want": {
+      "total": 31500
+    }
+  },
+  {
+    "name": "unknown_sku",
+    "fixture": {
+      "prices": {
+        "A": 12000,
+        "B": 7500
+      }
+    },
+    "input": {
+      "lines": [
+        {
+          "sku": "C",
+          "quantity": 1
+        }
+      ]
+    },
+    "want_error": true
+  },
+  {
+    "name": "zero_quantity",
+    "fixture": {
+      "prices": {
+        "A": 12000
+      }
+    },
+    "input": {
+      "lines": [
+        {
+          "sku": "A",
+          "quantity": 0
+        }
+      ]
+    },
+    "want_error": true
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "name": "defaults",
+    "fixture": {
+      "env": {}
+    },
+    "input": {},
+    "want": {
+      "port": 8080,
+      "timeout_ms": 2000
+    }
+  },
+  {
+    "name": "overrides",
+    "fixture": {
+      "env": {
+        "PORT": "9000",
+        "REQUEST_TIMEOUT": "500ms"
+      }
+    },
+    "input": {},
+    "want": {
+      "port": 9000,
+      "timeout_ms": 500
+    }
+  },
+  {
+    "name": "port_out_of_range",
+    "fixture": {
+      "env": {
+        "PORT": "70000"
+      }
+    },
+    "input": {},
+    "want_error": true,
+    "error_contains": "PORT"
+  },
+  {
+    "name": "zero_timeout",
+    "fixture": {
+      "env": {
+        "REQUEST_TIMEOUT": "0s"
+      }
+    },
+    "input": {},
+    "want_error": true,
+    "error_contains": "REQUEST_TIMEOUT"
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "name": "separate_clients_and_refill",
+    "fixture": {
+      "capacity": 2,
+      "refill_tokens": 1,
+      "refill_every_ms": 1000
+    },
+    "input": {
+      "requests": [
+        {
+          "client": "A",
+          "at_ms": 0
+        },
+        {
+          "client": "A",
+          "at_ms": 0
+        },
+        {
+          "client": "A",
+          "at_ms": 0
+        },
+        {
+          "client": "B",
+          "at_ms": 0
+        },
+        {
+          "client": "A",
+          "at_ms": 1000
+        }
+      ]
+    },
+    "want": {
+      "statuses": [
+        200,
+        200,
+        429,
+        200,
+        200
+      ]
+    }
+  },
+  {
+    "name": "refill_does_not_exceed_capacity",
+    "fixture": {
+      "capacity": 2,
+      "refill_tokens": 1,
+      "refill_every_ms": 1000
+    },
+    "input": {
+      "requests": [
+        {
+          "client": "A",
+          "at_ms": 0
+        },
+        {
+          "client": "A",
+          "at_ms": 5000
+        },
+        {
+          "client": "A",
+          "at_ms": 5000
+        },
+        {
+          "client": "A",
+          "at_ms": 5000
+        }
+      ]
+    },
+    "want": {
+      "statuses": [
+        200,
+        200,
+        200,
+        429
+      ]
+    }
+  }
+]

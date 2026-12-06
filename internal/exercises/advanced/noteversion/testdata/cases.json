@@ -1,0 +1,73 @@
+[
+  {
+    "name": "stale_writer_does_not_overwrite",
+    "fixture": {
+      "notes": {
+        "n1": {
+          "text": "draft",
+          "version": 3
+        }
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "client": "A",
+          "method": "GET",
+          "id": "n1"
+        },
+        {
+          "client": "B",
+          "method": "GET",
+          "id": "n1"
+        },
+        {
+          "client": "A",
+          "method": "PUT",
+          "id": "n1",
+          "if_match": "\"3\"",
+          "text": "from A"
+        },
+        {
+          "client": "B",
+          "method": "PUT",
+          "id": "n1",
+          "if_match": "\"3\"",
+          "text": "from B"
+        },
+        {
+          "client": "B",
+          "method": "GET",
+          "id": "n1"
+        }
+      ]
+    },
+    "want": {
+      "responses": [
+        {
+          "status": 200,
+          "etag": "\"3\"",
+          "text": "draft"
+        },
+        {
+          "status": 200,
+          "etag": "\"3\"",
+          "text": "draft"
+        },
+        {
+          "status": 200,
+          "etag": "\"4\"",
+          "text": "from A"
+        },
+        {
+          "status": 412
+        },
+        {
+          "status": 200,
+          "etag": "\"4\"",
+          "text": "from A"
+        }
+      ]
+    }
+  }
+]

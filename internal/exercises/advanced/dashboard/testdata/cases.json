@@ -1,0 +1,49 @@
+[
+  {
+    "name": "optional_upstream_times_out",
+    "fixture": {
+      "profile": {
+        "status": 200,
+        "body": "{\"name\":\"Mali\"}"
+      },
+      "orders": {
+        "status": 200,
+        "body": "2"
+      },
+      "recommendations": {
+        "wait_for_cancel": true
+      }
+    },
+    "input": {
+      "deadline_ms": 200
+    },
+    "want": {
+      "status": 200,
+      "profile": "Mali",
+      "orders": 2,
+      "recommendations_error": "timeout"
+    }
+  },
+  {
+    "name": "mandatory_upstream_fails",
+    "fixture": {
+      "profile": {
+        "status": 503
+      },
+      "orders": {
+        "status": 200,
+        "body": "2"
+      },
+      "recommendations": {
+        "status": 200,
+        "body": "[]"
+      }
+    },
+    "input": {
+      "deadline_ms": 200
+    },
+    "want": {
+      "status": 502
+    }
+  }
+]

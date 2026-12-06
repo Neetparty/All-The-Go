@@ -102,6 +102,19 @@ go test -v ./internal/repository ./internal/handler
 - [internal/server](internal/server): HTTP timeouts and graceful shutdown.
 - [internal/service](internal/service): Order listing service.
 
+## Go backend exercises
+
+[Practice 30 backend exercises](internal/exercises/README.md) with separate
+service, repository, and test scaffolds. Each exercise includes fixtures that
+can be run without PostgreSQL or changes to the main router.
+
+[Cart total](internal/exercises/starter/carttotal) is complete and passes its
+three fixture cases. The other 29 exercises are ready to implement.
+
+```sh
+go test -v ./internal/exercises/starter/carttotal
+```
+
 ## Git hooks
 
 After cloning, run `sh scripts/install-hooks.sh` once to enable the repository's

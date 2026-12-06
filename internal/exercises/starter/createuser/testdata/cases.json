@@ -1,0 +1,62 @@
+[
+  {
+    "name": "valid_user",
+    "fixture": {
+      "existing_emails": []
+    },
+    "input": {
+      "body": "{\"name\":\"Mali\",\"email\":\"mali@example.test\"}"
+    },
+    "want": {
+      "status": 201
+    }
+  },
+  {
+    "name": "missing_email",
+    "fixture": {
+      "existing_emails": []
+    },
+    "input": {
+      "body": "{\"name\":\"Mali\"}"
+    },
+    "want": {
+      "status": 400
+    }
+  },
+  {
+    "name": "unknown_field",
+    "fixture": {
+      "existing_emails": []
+    },
+    "input": {
+      "body": "{\"name\":\"Mali\",\"email\":\"mali@example.test\",\"role\":\"admin\"}"
+    },
+    "want": {
+      "status": 400
+    }
+  },
+  {
+    "name": "whitespace_only_name",
+    "fixture": {
+      "existing_emails": []
+    },
+    "input": {
+      "body": "{\"name\":\"  \\t\",\"email\":\"mali@example.test\"}"
+    },
+    "want": {
+      "status": 400
+    }
+  },
+  {
+    "name": "malformed_json",
+    "fixture": {
+      "existing_emails": []
+    },
+    "input": {
+      "body": "{\"name\":\"Mali\","
+    },
+    "want": {
+      "status": 400
+    }
+  }
+]

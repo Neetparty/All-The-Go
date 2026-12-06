@@ -1,0 +1,52 @@
+[
+  {
+    "name": "below_threshold",
+    "fixture": {
+      "flat_fee": 4000,
+      "free_at": 50000
+    },
+    "input": {
+      "subtotal": 49999
+    },
+    "want": {
+      "fee": 4000
+    }
+  },
+  {
+    "name": "at_threshold",
+    "fixture": {
+      "flat_fee": 4000,
+      "free_at": 50000
+    },
+    "input": {
+      "subtotal": 50000
+    },
+    "want": {
+      "fee": 0
+    }
+  },
+  {
+    "name": "above_threshold",
+    "fixture": {
+      "flat_fee": 4000,
+      "free_at": 50000
+    },
+    "input": {
+      "subtotal": 50001
+    },
+    "want": {
+      "fee": 0
+    }
+  },
+  {
+    "name": "negative_subtotal",
+    "fixture": {
+      "flat_fee": 4000,
+      "free_at": 50000
+    },
+    "input": {
+      "subtotal": -1
+    },
+    "want_error": true
+  }
+]

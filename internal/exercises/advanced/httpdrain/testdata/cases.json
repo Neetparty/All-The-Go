@@ -1,0 +1,31 @@
+[
+  {
+    "name": "in_flight_request_finishes",
+    "fixture": {
+      "path": "/slow",
+      "handler_status": 200
+    },
+    "input": {
+      "shutdown_timeout_ms": 1000,
+      "release_after_shutdown_starts": true
+    },
+    "want": {
+      "request_status": 200,
+      "deadline_exceeded": false
+    }
+  },
+  {
+    "name": "blocked_request_outlives_deadline",
+    "fixture": {
+      "path": "/slow",
+      "handler_status": 200
+    },
+    "input": {
+      "shutdown_timeout_ms": 100,
+      "release_after_shutdown_starts": false
+    },
+    "want": {
+      "deadline_exceeded": true
+    }
+  }
+]

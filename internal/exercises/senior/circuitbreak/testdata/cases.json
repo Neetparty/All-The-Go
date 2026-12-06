@@ -1,0 +1,65 @@
+[
+  {
+    "name": "opens_then_allows_only_one_probe",
+    "fixture": {
+      "upstream_errors": [
+        "timeout",
+        "timeout",
+        "",
+        ""
+      ],
+      "failure_threshold": 2,
+      "cooldown_ms": 5000
+    },
+    "input": {
+      "batches": [
+        {
+          "at_ms": 0,
+          "requests": 1
+        },
+        {
+          "at_ms": 0,
+          "requests": 1
+        },
+        {
+          "at_ms": 1000,
+          "requests": 1
+        },
+        {
+          "at_ms": 5000,
+          "requests": 3,
+          "hold_probe": true
+        },
+        {
+          "at_ms": 5000,
+          "requests": 1
+        }
+      ]
+    },
+    "want": {
+      "results": [
+        {
+          "failed": 1,
+          "upstream_calls": 1
+        },
+        {
+          "failed": 1,
+          "upstream_calls": 2
+        },
+        {
+          "rejected": 1,
+          "upstream_calls": 2
+        },
+        {
+          "succeeded": 1,
+          "rejected": 2,
+          "upstream_calls": 3
+        },
+        {
+          "succeeded": 1,
+          "upstream_calls": 4
+        }
+      ]
+    }
+  }
+]

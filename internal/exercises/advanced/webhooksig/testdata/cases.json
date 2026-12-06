@@ -1,0 +1,66 @@
+[
+  {
+    "name": "valid_signature",
+    "fixture": {
+      "secret": "test-secret",
+      "now_unix": 1000,
+      "window_seconds": 300
+    },
+    "input": {
+      "timestamp": 1000,
+      "body": "{\"event\":\"order.paid\",\"id\":\"o1\"}",
+      "signature": "a33bf7ecc3dd3e6e32c20c847f8524946a93c3afe4b9fb0179ee6a56cea3d807"
+    },
+    "want": {
+      "status": 204
+    }
+  },
+  {
+    "name": "changed_body",
+    "fixture": {
+      "secret": "test-secret",
+      "now_unix": 1000,
+      "window_seconds": 300
+    },
+    "input": {
+      "timestamp": 1000,
+      "body": "{\"event\":\"order.paid\",\"id\":\"o2\"}",
+      "signature": "a33bf7ecc3dd3e6e32c20c847f8524946a93c3afe4b9fb0179ee6a56cea3d807"
+    },
+    "want": {
+      "status": 401
+    }
+  },
+  {
+    "name": "expired_even_with_valid_signature",
+    "fixture": {
+      "secret": "test-secret",
+      "now_unix": 1000,
+      "window_seconds": 300
+    },
+    "input": {
+      "timestamp": 699,
+      "body": "{\"event\":\"order.paid\",\"id\":\"o1\"}",
+      "signature": "d2ff180ce4cd8c6d45d65eec7fade67b60aade5bfd30419a629f66573eaecdf7"
+    },
+    "want": {
+      "status": 401
+    }
+  },
+  {
+    "name": "exact_skew_boundary",
+    "fixture": {
+      "secret": "test-secret",
+      "now_unix": 1000,
+      "window_seconds": 300
+    },
+    "input": {
+      "timestamp": 700,
+      "body": "{\"event\":\"order.paid\",\"id\":\"o1\"}",
+      "signature": "d592c5ad5ce432ffe11a99f9fc6033e8f069b0ee80e3b8a1ff8f494f2e1edf0a"
+    },
+    "want": {
+      "status": 204
+    }
+  }
+]

@@ -1,0 +1,96 @@
+[
+  {
+    "name": "owner",
+    "fixture": {
+      "documents": {
+        "d1": {
+          "owner_id": "u1"
+        }
+      }
+    },
+    "input": {
+      "document_id": "d1",
+      "identity": {
+        "user_id": "u1"
+      }
+    },
+    "want": {
+      "status": 200
+    }
+  },
+  {
+    "name": "other_user",
+    "fixture": {
+      "documents": {
+        "d1": {
+          "owner_id": "u1"
+        }
+      }
+    },
+    "input": {
+      "document_id": "d1",
+      "identity": {
+        "user_id": "u2"
+      }
+    },
+    "want": {
+      "status": 403
+    }
+  },
+  {
+    "name": "admin",
+    "fixture": {
+      "documents": {
+        "d1": {
+          "owner_id": "u1"
+        }
+      }
+    },
+    "input": {
+      "document_id": "d1",
+      "identity": {
+        "user_id": "u3",
+        "admin": true
+      }
+    },
+    "want": {
+      "status": 200
+    }
+  },
+  {
+    "name": "unauthenticated",
+    "fixture": {
+      "documents": {
+        "d1": {
+          "owner_id": "u1"
+        }
+      }
+    },
+    "input": {
+      "document_id": "d1",
+      "identity": null
+    },
+    "want": {
+      "status": 401
+    }
+  },
+  {
+    "name": "missing_document",
+    "fixture": {
+      "documents": {
+        "d1": {
+          "owner_id": "u1"
+        }
+      }
+    },
+    "input": {
+      "document_id": "d9",
+      "identity": {
+        "user_id": "u1"
+      }
+    },
+    "want": {
+      "status": 404
+    }
+  }
+]
