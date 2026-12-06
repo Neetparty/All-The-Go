@@ -7,11 +7,13 @@ import (
 
 var ErrNotImplemented = errors.New("exercise not implemented")
 
-type Input struct{}
-type Output struct {
-	Port      int   `json:"port"`
-	TimeoutMS int64 `json:"timeout_ms"`
-}
+type (
+	Input  struct{}
+	Output struct {
+		Port      int   `json:"port"`
+		TimeoutMS int64 `json:"timeout_ms"`
+	}
+)
 
 type Service struct {
 	repo *Repository
@@ -27,5 +29,9 @@ func NewService(repo *Repository) *Service {
 // 8080 and 2s. Name the invalid setting in errors. Output timeout values in
 // milliseconds.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
-	return Output{}, ErrNotImplemented
+	env, err := s.repo.LoadEnv()
+	if err != nil {
+		return Output{}, err
+	}
+	return env, nil
 }
