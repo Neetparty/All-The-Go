@@ -33,7 +33,8 @@ func NewService(repo *Repository) *Service {
 //
 // TODO: Run transfers within each batch concurrently and wait before the next batch.
 // Update both balances atomically. Insufficient funds must leave both balances
-// unchanged. Avoid deadlock when directions are reversed.
+// unchanged. Reject nonpositive amounts or a missing account before moving any
+// funds. Avoid deadlock when directions are reversed.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
 	return Output{}, ErrNotImplemented
 }

@@ -27,8 +27,11 @@ func NewService(repo *Repository) *Service {
 
 // Run is the entry point for the upstream get retries exercise.
 //
-// TODO: Retry GET on 503 at most three attempts including the original call. Stop on 404
-// or cancellation. Record attempts without sleeping between scripted test responses.
+// TODO: Retry GET only on 503, with at most three attempts including the first call.
+// Stop on success, 404, other failures, or cancellation. Keep 404 as a normal result;
+// exhaustion, other HTTP failures, and cancellation also return an error. Report the
+// most recent response status (zero if no response). A fixture can cancel the context
+// after one response; that response counts as an attempt. No sleeps are needed.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
 	return Output{}, ErrNotImplemented
 }

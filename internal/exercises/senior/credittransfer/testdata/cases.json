@@ -57,5 +57,97 @@
       },
       "rejected": 1
     }
+  },
+  {
+    "name": "competing_debits_cannot_both_spend_the_same_balance",
+    "fixture": {
+      "balances": {
+        "A": 100,
+        "B": 100
+      }
+    },
+    "input": {
+      "batches": [
+        [
+          {
+            "from": "A",
+            "to": "B",
+            "amount": 70
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "amount": 70
+          }
+        ]
+      ]
+    },
+    "want": {
+      "balances": {
+        "A": 30,
+        "B": 170
+      },
+      "succeeded": 1,
+      "rejected": 1
+    }
+  },
+  {
+    "name": "nonpositive_amounts_have_no_side_effects",
+    "fixture": {
+      "balances": {
+        "A": 100,
+        "B": 100
+      }
+    },
+    "input": {
+      "batches": [
+        [
+          {
+            "from": "A",
+            "to": "B",
+            "amount": -25
+          },
+          {
+            "from": "B",
+            "to": "A",
+            "amount": 0
+          }
+        ]
+      ]
+    },
+    "want": {
+      "balances": {
+        "A": 100,
+        "B": 100
+      },
+      "rejected": 2
+    }
+  },
+  {
+    "name": "missing_destination_does_not_debit_or_create_an_account",
+    "fixture": {
+      "balances": {
+        "A": 100,
+        "B": 100
+      }
+    },
+    "input": {
+      "batches": [
+        [
+          {
+            "from": "A",
+            "to": "C",
+            "amount": 30
+          }
+        ]
+      ]
+    },
+    "want": {
+      "balances": {
+        "A": 100,
+        "B": 100
+      },
+      "rejected": 1
+    }
   }
 ]

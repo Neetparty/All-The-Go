@@ -31,7 +31,7 @@ func NewService(repo *Repository) *Service {
 //
 // TODO: Treat identity as an input from authentication. Distinguish unauthenticated,
 // forbidden, missing-document, and allowed requests. Only the document owner or admin
-// can read it.
+// can read it. Authenticate before looking up the document.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
 	return Output{}, ErrNotImplemented
 }

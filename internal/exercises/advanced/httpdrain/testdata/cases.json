@@ -27,5 +27,37 @@
     "want": {
       "deadline_exceeded": true
     }
+  },
+  {
+    "name": "new_tcp_connection_is_rejected_while_a_request_drains",
+    "fixture": {
+      "path": "/slow",
+      "handler_status": 200
+    },
+    "input": {
+      "shutdown_timeout_ms": 1000,
+      "release_after_shutdown_starts": true,
+      "probe_new_connection": true
+    },
+    "want": {
+      "request_status": 200,
+      "deadline_exceeded": false,
+      "new_connection_rejected": true
+    }
+  },
+  {
+    "name": "draining_preserves_the_in_flight_handlers_actual_status",
+    "fixture": {
+      "path": "/slow",
+      "handler_status": 204
+    },
+    "input": {
+      "shutdown_timeout_ms": 1000,
+      "release_after_shutdown_starts": true
+    },
+    "want": {
+      "request_status": 204,
+      "deadline_exceeded": false
+    }
   }
 ]

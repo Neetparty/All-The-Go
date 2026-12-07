@@ -51,5 +51,89 @@
         }
       ]
     }
+  },
+  {
+    "name": "dead_letter_does_not_stop_the_next_job",
+    "fixture": {
+      "attempts_by_job": {
+        "j1": [
+          {
+            "error": "down"
+          },
+          {
+            "error": "still down"
+          },
+          {}
+        ],
+        "j2": [
+          {
+            "error": "temporary"
+          },
+          {}
+        ]
+      }
+    },
+    "input": {
+      "jobs": [
+        "j1",
+        "j2"
+      ],
+      "max_attempts": 2
+    },
+    "want": {
+      "acked": [
+        "j2"
+      ],
+      "attempts_by_job": {
+        "j1": 2,
+        "j2": 2
+      },
+      "dead_letters": [
+        {
+          "job": "j1",
+          "attempts": 2,
+          "last_error": "still down"
+        }
+      ]
+    }
+  },
+  {
+    "name": "an_attempt_limit_of_one_disables_retries",
+    "fixture": {
+      "attempts_by_job": {
+        "j1": [
+          {
+            "error": "first failure"
+          },
+          {}
+        ],
+        "j2": [
+          {}
+        ]
+      }
+    },
+    "input": {
+      "jobs": [
+        "j1",
+        "j2"
+      ],
+      "max_attempts": 1
+    },
+    "want": {
+      "acked": [
+        "j2"
+      ],
+      "attempts_by_job": {
+        "j1": 1,
+        "j2": 1
+      },
+      "dead_letters": [
+        {
+          "job": "j1",
+          "attempts": 1,
+          "last_error": "first failure"
+        }
+      ]
+    }
   }
 ]

@@ -34,5 +34,91 @@
       ],
       "loader_calls": 2
     }
+  },
+  {
+    "name": "keys_expire_at_independent_times",
+    "fixture": {
+      "values_by_key": {
+        "p1": [
+          "a1",
+          "a2"
+        ],
+        "p2": [
+          "b1"
+        ]
+      }
+    },
+    "input": {
+      "ttl_ms": 10000,
+      "reads": [
+        {
+          "key": "p1",
+          "at_ms": 0
+        },
+        {
+          "key": "p2",
+          "at_ms": 5000
+        },
+        {
+          "key": "p1",
+          "at_ms": 10000
+        },
+        {
+          "key": "p2",
+          "at_ms": 10000
+        }
+      ]
+    },
+    "want": {
+      "values": [
+        "a1",
+        "b1",
+        "a2",
+        "b1"
+      ],
+      "loader_calls": 3
+    }
+  },
+  {
+    "name": "reload_starts_a_fresh_ttl",
+    "fixture": {
+      "values_by_key": {
+        "p1": [
+          "a1",
+          "a2",
+          "a3"
+        ]
+      }
+    },
+    "input": {
+      "ttl_ms": 3000,
+      "reads": [
+        {
+          "key": "p1",
+          "at_ms": 0
+        },
+        {
+          "key": "p1",
+          "at_ms": 3000
+        },
+        {
+          "key": "p1",
+          "at_ms": 5999
+        },
+        {
+          "key": "p1",
+          "at_ms": 6000
+        }
+      ]
+    },
+    "want": {
+      "values": [
+        "a1",
+        "a2",
+        "a2",
+        "a3"
+      ],
+      "loader_calls": 3
+    }
   }
 ]

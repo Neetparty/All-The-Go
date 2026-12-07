@@ -75,5 +75,102 @@
         429
       ]
     }
+  },
+  {
+    "name": "denied_calls_do_not_restart_the_refill_clock",
+    "fixture": {
+      "capacity": 2,
+      "refill_tokens": 1,
+      "refill_every_ms": 1000
+    },
+    "input": {
+      "requests": [
+        {
+          "client": "A",
+          "at_ms": 0
+        },
+        {
+          "client": "A",
+          "at_ms": 0
+        },
+        {
+          "client": "A",
+          "at_ms": 999
+        },
+        {
+          "client": "A",
+          "at_ms": 1000
+        },
+        {
+          "client": "A",
+          "at_ms": 1000
+        },
+        {
+          "client": "A",
+          "at_ms": 2000
+        }
+      ]
+    },
+    "want": {
+      "statuses": [
+        200,
+        200,
+        429,
+        200,
+        429,
+        200
+      ]
+    }
+  },
+  {
+    "name": "refill_clock_is_independent_for_each_client",
+    "fixture": {
+      "capacity": 2,
+      "refill_tokens": 1,
+      "refill_every_ms": 1000
+    },
+    "input": {
+      "requests": [
+        {
+          "client": "A",
+          "at_ms": 0
+        },
+        {
+          "client": "A",
+          "at_ms": 0
+        },
+        {
+          "client": "B",
+          "at_ms": 750
+        },
+        {
+          "client": "B",
+          "at_ms": 750
+        },
+        {
+          "client": "A",
+          "at_ms": 1000
+        },
+        {
+          "client": "B",
+          "at_ms": 1000
+        },
+        {
+          "client": "B",
+          "at_ms": 1750
+        }
+      ]
+    },
+    "want": {
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        429,
+        200
+      ]
+    }
   }
 ]

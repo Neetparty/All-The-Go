@@ -61,5 +61,129 @@
         }
       ]
     }
+  },
+  {
+    "name": "failed_probe_restarts_the_entire_cooldown",
+    "fixture": {
+      "upstream_errors": [
+        "timeout",
+        "timeout",
+        "probe failed",
+        ""
+      ],
+      "failure_threshold": 2,
+      "cooldown_ms": 5000
+    },
+    "input": {
+      "batches": [
+        {
+          "at_ms": 0,
+          "requests": 1
+        },
+        {
+          "at_ms": 0,
+          "requests": 1
+        },
+        {
+          "at_ms": 4999,
+          "requests": 1
+        },
+        {
+          "at_ms": 5000,
+          "requests": 3,
+          "hold_probe": true
+        },
+        {
+          "at_ms": 9999,
+          "requests": 1
+        },
+        {
+          "at_ms": 10000,
+          "requests": 1
+        }
+      ]
+    },
+    "want": {
+      "results": [
+        {
+          "failed": 1,
+          "upstream_calls": 1
+        },
+        {
+          "failed": 1,
+          "upstream_calls": 2
+        },
+        {
+          "rejected": 1,
+          "upstream_calls": 2
+        },
+        {
+          "failed": 1,
+          "rejected": 2,
+          "upstream_calls": 3
+        },
+        {
+          "rejected": 1,
+          "upstream_calls": 3
+        },
+        {
+          "succeeded": 1,
+          "upstream_calls": 4
+        }
+      ]
+    }
+  },
+  {
+    "name": "successful_call_resets_consecutive_failure_count",
+    "fixture": {
+      "upstream_errors": [
+        "timeout",
+        "",
+        "timeout",
+        ""
+      ],
+      "failure_threshold": 2,
+      "cooldown_ms": 5000
+    },
+    "input": {
+      "batches": [
+        {
+          "at_ms": 0,
+          "requests": 1
+        },
+        {
+          "at_ms": 1,
+          "requests": 1
+        },
+        {
+          "at_ms": 2,
+          "requests": 1
+        },
+        {
+          "at_ms": 3,
+          "requests": 1
+        }
+      ]
+    },
+    "want": {
+      "results": [
+        {
+          "failed": 1,
+          "upstream_calls": 1
+        },
+        {
+          "succeeded": 1,
+          "upstream_calls": 2
+        },
+        {
+          "failed": 1,
+          "upstream_calls": 3
+        },
+        {
+          "succeeded": 1,
+          "upstream_calls": 4
+        }
+      ]
+    }
   }
 ]

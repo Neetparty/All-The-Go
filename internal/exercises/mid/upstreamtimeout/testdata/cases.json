@@ -25,5 +25,32 @@
       "status": 504,
       "upstream_canceled": true
     }
+  },
+  {
+    "name": "successful_body_is_decoded_not_hardcoded",
+    "fixture": {
+      "status": 200,
+      "body": "{\"name\":\"Anan\"}"
+    },
+    "input": {
+      "timeout_ms": 1000
+    },
+    "want": {
+      "status": 200,
+      "name": "Anan"
+    }
+  },
+  {
+    "name": "fast_upstream_failure_is_not_a_timeout",
+    "fixture": {
+      "status": 503,
+      "body": "unavailable"
+    },
+    "input": {
+      "timeout_ms": 1000
+    },
+    "want": {
+      "status": 502
+    }
   }
 ]

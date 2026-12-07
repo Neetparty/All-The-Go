@@ -76,5 +76,83 @@
       "status": "shipped",
       "conflict": true
     }
+  },
+  {
+    "name": "paid_pay_is_a_conflict",
+    "fixture": {
+      "status": "paid"
+    },
+    "input": {
+      "event": "pay"
+    },
+    "want": {
+      "status": "paid",
+      "conflict": true
+    }
+  },
+  {
+    "name": "shipped_pay_is_a_conflict",
+    "fixture": {
+      "status": "shipped"
+    },
+    "input": {
+      "event": "pay"
+    },
+    "want": {
+      "status": "shipped",
+      "conflict": true
+    }
+  },
+  {
+    "name": "shipped_ship_is_a_conflict",
+    "fixture": {
+      "status": "shipped"
+    },
+    "input": {
+      "event": "ship"
+    },
+    "want": {
+      "status": "shipped",
+      "conflict": true
+    }
+  },
+  {
+    "name": "canceled_pay_is_a_conflict",
+    "fixture": {
+      "status": "canceled"
+    },
+    "input": {
+      "event": "pay"
+    },
+    "want": {
+      "status": "canceled",
+      "conflict": true
+    }
+  },
+  {
+    "name": "canceled_ship_is_a_conflict",
+    "fixture": {
+      "status": "canceled"
+    },
+    "input": {
+      "event": "ship"
+    },
+    "want": {
+      "status": "canceled",
+      "conflict": true
+    }
+  },
+  {
+    "name": "canceled_cancel_is_a_conflict",
+    "fixture": {
+      "status": "canceled"
+    },
+    "input": {
+      "event": "cancel"
+    },
+    "want": {
+      "status": "canceled",
+      "conflict": true
+    }
   }
 ]

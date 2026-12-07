@@ -82,5 +82,94 @@
       "attempts": 0
     },
     "want_error": true
+  },
+  {
+    "name": "first_attempt_success_stops_immediately",
+    "fixture": {
+      "responses": [
+        {
+          "status": 200,
+          "body": "first"
+        },
+        {
+          "status": 503
+        }
+      ]
+    },
+    "input": {
+      "path": "/products/p2"
+    },
+    "want": {
+      "status": 200,
+      "attempts": 1,
+      "body": "first"
+    }
+  },
+  {
+    "name": "not_found_after_retry_is_terminal",
+    "fixture": {
+      "responses": [
+        {
+          "status": 503
+        },
+        {
+          "status": 404
+        },
+        {
+          "status": 200
+        }
+      ]
+    },
+    "input": {
+      "path": "/products/p2"
+    },
+    "want": {
+      "status": 404,
+      "attempts": 2
+    }
+  },
+  {
+    "name": "non_503_failure_is_not_retryable",
+    "fixture": {
+      "responses": [
+        {
+          "status": 500
+        },
+        {
+          "status": 200
+        }
+      ]
+    },
+    "input": {
+      "path": "/products/p2"
+    },
+    "want": {
+      "status": 500,
+      "attempts": 1
+    },
+    "want_error": true
+  },
+  {
+    "name": "canceled_after_one_attempt_never_retries",
+    "fixture": {
+      "responses": [
+        {
+          "status": 503
+        },
+        {
+          "status": 200,
+          "body": "should not be read"
+        }
+      ],
+      "cancel_after_attempt": 1
+    },
+    "input": {
+      "path": "/products/p2"
+    },
+    "want": {
+      "status": 503,
+      "attempts": 1
+    },
+    "want_error": true
   }
 ]

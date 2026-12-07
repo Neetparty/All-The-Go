@@ -68,5 +68,157 @@
     "want": {
       "status": 409
     }
+  },
+  {
+    "name": "cursor_immediately_before_buffer_can_replay_every_missing_event",
+    "fixture": {
+      "buffer": [
+        {
+          "id": 5,
+          "state": "created"
+        },
+        {
+          "id": 6,
+          "state": "paid"
+        },
+        {
+          "id": 7,
+          "state": "packed"
+        }
+      ],
+      "live": [
+        {
+          "id": 8,
+          "state": "shipped"
+        }
+      ]
+    },
+    "input": {
+      "last_event_id": "4"
+    },
+    "want": {
+      "status": 200,
+      "events": [
+        {
+          "id": 5,
+          "state": "created"
+        },
+        {
+          "id": 6,
+          "state": "paid"
+        },
+        {
+          "id": 7,
+          "state": "packed"
+        },
+        {
+          "id": 8,
+          "state": "shipped"
+        }
+      ]
+    }
+  },
+  {
+    "name": "cursor_at_latest_event_receives_live_events_only",
+    "fixture": {
+      "buffer": [
+        {
+          "id": 5,
+          "state": "created"
+        },
+        {
+          "id": 6,
+          "state": "paid"
+        },
+        {
+          "id": 7,
+          "state": "packed"
+        }
+      ],
+      "live": [
+        {
+          "id": 8,
+          "state": "shipped"
+        }
+      ]
+    },
+    "input": {
+      "last_event_id": "7"
+    },
+    "want": {
+      "status": 200,
+      "events": [
+        {
+          "id": 8,
+          "state": "shipped"
+        }
+      ]
+    }
+  },
+  {
+    "name": "malformed_cursor_is_rejected_before_opening_stream",
+    "fixture": {
+      "buffer": [
+        {
+          "id": 5,
+          "state": "created"
+        },
+        {
+          "id": 6,
+          "state": "paid"
+        },
+        {
+          "id": 7,
+          "state": "packed"
+        }
+      ],
+      "live": [
+        {
+          "id": 8,
+          "state": "shipped"
+        }
+      ]
+    },
+    "input": {
+      "last_event_id": "not-a-number"
+    },
+    "want": {
+      "status": 400
+    }
+  },
+  {
+    "name": "canceling_the_stream_unsubscribes_and_stops_later_events",
+    "fixture": {
+      "buffer": [
+        {
+          "id": 1,
+          "state": "created"
+        }
+      ],
+      "live": [
+        {
+          "id": 2,
+          "state": "paid"
+        },
+        {
+          "id": 3,
+          "state": "packed"
+        }
+      ]
+    },
+    "input": {
+      "last_event_id": "1",
+      "cancel_after_events": 1
+    },
+    "want": {
+      "status": 200,
+      "events": [
+        {
+          "id": 2,
+          "state": "paid"
+        }
+      ],
+      "unsubscribed": true
+    }
   }
 ]

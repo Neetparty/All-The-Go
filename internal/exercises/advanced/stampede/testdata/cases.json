@@ -39,5 +39,56 @@
       "other_value": "v2",
       "other_completed_before_release": true
     }
+  },
+  {
+    "name": "a_second_read_uses_the_value_cached_by_the_batch",
+    "fixture": {
+      "values_by_key": {
+        "k7": "shared",
+        "k8": "independent"
+      }
+    },
+    "input": {
+      "primary_key": "k7",
+      "other_key": "k8",
+      "readers": 6,
+      "read_after_release": true
+    },
+    "want": {
+      "primary_values": [
+        "shared",
+        "shared",
+        "shared",
+        "shared",
+        "shared",
+        "shared"
+      ],
+      "primary_loads": 1,
+      "other_value": "independent",
+      "other_completed_before_release": true,
+      "after_release_value": "shared"
+    }
+  },
+  {
+    "name": "a_single_reader_does_not_require_other_waiters",
+    "fixture": {
+      "values_by_key": {
+        "k7": "only-reader",
+        "k8": "other"
+      }
+    },
+    "input": {
+      "primary_key": "k7",
+      "other_key": "k8",
+      "readers": 1
+    },
+    "want": {
+      "primary_values": [
+        "only-reader"
+      ],
+      "primary_loads": 1,
+      "other_value": "other",
+      "other_completed_before_release": true
+    }
   }
 ]

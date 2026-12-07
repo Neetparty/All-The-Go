@@ -6,6 +6,8 @@ type Response struct {
 }
 type Fixture struct {
 	Responses []Response `json:"responses"`
+	// CancelAfterAttempt cancels the context after the numbered response is received.
+	CancelAfterAttempt int `json:"cancel_after_attempt"`
 }
 
 // Repository holds the mock dependency data for one exercise run.

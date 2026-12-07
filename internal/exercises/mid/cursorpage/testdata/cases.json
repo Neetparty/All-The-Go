@@ -69,5 +69,112 @@
     "want": {
       "status": 400
     }
+  },
+  {
+    "name": "cursor_keeps_remaining_orders_at_the_same_timestamp",
+    "fixture": {
+      "orders": [
+        {
+          "id": "o4",
+          "created_at": 9
+        },
+        {
+          "id": "o3",
+          "created_at": 10
+        },
+        {
+          "id": "o1",
+          "created_at": 10
+        },
+        {
+          "id": "o2",
+          "created_at": 10
+        }
+      ]
+    },
+    "input": {
+      "limit": 2,
+      "pages": 2
+    },
+    "want": {
+      "status": 200,
+      "pages": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o3",
+          "o4"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "ends_after_a_short_last_page",
+    "fixture": {
+      "orders": [
+        {
+          "id": "o3",
+          "created_at": 8
+        },
+        {
+          "id": "o1",
+          "created_at": 10
+        },
+        {
+          "id": "o2",
+          "created_at": 9
+        }
+      ]
+    },
+    "input": {
+      "limit": 2,
+      "pages": 4
+    },
+    "want": {
+      "status": 200,
+      "pages": [
+        [
+          "o1",
+          "o2"
+        ],
+        [
+          "o3"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "empty_orders_return_no_pages",
+    "fixture": {
+      "orders": []
+    },
+    "input": {
+      "limit": 2,
+      "pages": 2
+    },
+    "want": {
+      "status": 200,
+      "pages": []
+    }
+  },
+  {
+    "name": "zero_limit_is_invalid",
+    "fixture": {
+      "orders": [
+        {
+          "id": "o1",
+          "created_at": 10
+        }
+      ]
+    },
+    "input": {
+      "limit": 0,
+      "pages": 1
+    },
+    "want": {
+      "status": 400
+    }
   }
 ]

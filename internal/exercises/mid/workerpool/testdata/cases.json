@@ -32,5 +32,50 @@
       "max_active": 2,
       "fast_before_slow": true
     }
+  },
+  {
+    "name": "a_single_worker_continues_after_a_failure",
+    "fixture": {
+      "failing_job": "X"
+    },
+    "input": {
+      "jobs": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "workers": 1
+    },
+    "want": {
+      "results": [
+        {
+          "job": "X",
+          "status": "error"
+        },
+        {
+          "job": "Y",
+          "status": "ok"
+        },
+        {
+          "job": "Z",
+          "status": "ok"
+        }
+      ],
+      "max_active": 1,
+      "fast_before_slow": false
+    }
+  },
+  {
+    "name": "empty_batch_starts_no_workers",
+    "fixture": {},
+    "input": {
+      "jobs": [],
+      "workers": 2
+    },
+    "want": {
+      "results": [],
+      "max_active": 0,
+      "fast_before_slow": false
+    }
   }
 ]

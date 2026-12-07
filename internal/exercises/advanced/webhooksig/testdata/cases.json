@@ -62,5 +62,69 @@
     "want": {
       "status": 204
     }
+  },
+  {
+    "name": "valid_signature_at_future_skew_boundary",
+    "fixture": {
+      "secret": "test-secret",
+      "now_unix": 1000,
+      "window_seconds": 300
+    },
+    "input": {
+      "timestamp": 1300,
+      "body": "{\"event\":\"order.paid\",\"id\":\"o1\"}",
+      "signature": "1c035d168888424495994169e17b1f2f6d0fa4222fd00f07b0873978475af27b"
+    },
+    "want": {
+      "status": 204
+    }
+  },
+  {
+    "name": "rejects_valid_signature_one_second_past_future_boundary",
+    "fixture": {
+      "secret": "test-secret",
+      "now_unix": 1000,
+      "window_seconds": 300
+    },
+    "input": {
+      "timestamp": 1301,
+      "body": "{\"event\":\"order.paid\",\"id\":\"o1\"}",
+      "signature": "fe14ca307688930a8d4510b97ffa9ee11bb3826e2bea5fbe7a2a3f9566094bad"
+    },
+    "want": {
+      "status": 401
+    }
+  },
+  {
+    "name": "rejects_malformed_hex_signature",
+    "fixture": {
+      "secret": "test-secret",
+      "now_unix": 1000,
+      "window_seconds": 300
+    },
+    "input": {
+      "timestamp": 1000,
+      "body": "{\"event\":\"order.paid\",\"id\":\"o1\"}",
+      "signature": "not-hex"
+    },
+    "want": {
+      "status": 401
+    }
+  },
+  {
+    "name": "json_whitespace_changes_the_signed_bytes",
+    "fixture": {
+      "secret": "test-secret",
+      "now_unix": 1000,
+      "window_seconds": 300
+    },
+    "input": {
+      "timestamp": 1000,
+      "body": "{\"event\": \"order.paid\", \"id\": \"o1\"}",
+      "signature": "a33bf7ecc3dd3e6e32c20c847f8524946a93c3afe4b9fb0179ee6a56cea3d807"
+    },
+    "want": {
+      "status": 401
+    }
   }
 ]

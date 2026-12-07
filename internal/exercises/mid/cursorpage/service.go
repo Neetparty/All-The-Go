@@ -28,8 +28,9 @@ func NewService(repo *Repository) *Service {
 // Run is the entry point for the order cursor pagination exercise.
 //
 // TODO: Sort by created_at descending, then ID ascending for ties. The fixture asks for
-// consecutive pages; pass the returned cursor into the next page. Invalid external
-// cursors map to HTTP 400. No specific cursor encoding is required.
+// consecutive pages; pass the returned cursor into the next page. Stop at the end
+// without adding an empty page; an empty collection returns an empty list of pages.
+// A nonpositive limit or invalid cursor maps to HTTP 400. The encoding is up to you.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
 	return Output{}, ErrNotImplemented
 }

@@ -27,9 +27,9 @@ func NewService(repo *Repository) *Service {
 
 // Run is the entry point for the atomic configuration snapshots exercise.
 //
-// TODO: Validate the full config before publishing it. Run readers while applying
-// updates and detect any mixed snapshot. A rejected update must leave the last accepted
-// version live.
+// TODO: Validate that timeout and max attempts are both positive before publishing
+// a full config. Run readers during updates and detect any mixed snapshot. A rejected
+// update must leave the last accepted version live.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
 	return Output{}, ErrNotImplemented
 }
