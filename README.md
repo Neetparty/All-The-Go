@@ -108,17 +108,19 @@ go test -v ./internal/repository ./internal/handler
 service, repository, and test scaffolds. Each exercise includes fixtures that
 can be run without PostgreSQL or changes to the main router.
 
-Four exercises are complete: [Cart total](internal/exercises/starter/carttotal),
+Five exercises are complete: [Cart total](internal/exercises/starter/carttotal),
 [Strict user JSON](internal/exercises/starter/createuser),
-[Product lookup](internal/exercises/starter/productbyid), and
-[Configuration defaults](internal/exercises/starter/configdefaults). The other
-26 exercises are ready to implement.
+[Product lookup](internal/exercises/starter/productbyid),
+[Configuration defaults](internal/exercises/starter/configdefaults), and
+[Shipping fee boundaries](internal/exercises/starter/shippingfee). The other
+25 exercises are ready to implement.
 
 ```sh
 go test -v ./internal/exercises/starter/carttotal \
   ./internal/exercises/starter/createuser \
   ./internal/exercises/starter/productbyid \
-  ./internal/exercises/starter/configdefaults
+  ./internal/exercises/starter/configdefaults \
+  ./internal/exercises/starter/shippingfee
 ```
 
 ## Git hooks

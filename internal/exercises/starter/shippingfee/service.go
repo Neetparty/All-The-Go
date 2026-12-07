@@ -27,5 +27,10 @@ func NewService(repo *Repository) *Service {
 // TODO: Calculate shipping from a satang subtotal. Reject negative subtotals; shipping
 // is free at and above the threshold.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
-	return Output{}, ErrNotImplemented
+	fee, err := s.repo.GetFee(input.Subtotal)
+	if err != nil {
+		return Output{}, err
+	}
+
+	return Output{Fee: fee}, nil
 }
