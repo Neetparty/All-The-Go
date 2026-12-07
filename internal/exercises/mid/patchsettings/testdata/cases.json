@@ -52,5 +52,85 @@
         "nickname": null
       }
     }
+  },
+  {
+    "name": "updates_both_fields_together",
+    "fixture": {
+      "current": {
+        "newsletter": true,
+        "nickname": "Mali"
+      }
+    },
+    "input": {
+      "body": "{\"newsletter\":false,\"nickname\":\"Anan\"}"
+    },
+    "want": {
+      "settings": {
+        "newsletter": false,
+        "nickname": "Anan"
+      }
+    }
+  },
+  {
+    "name": "empty_string_does_not_clear_nickname_to_null",
+    "fixture": {
+      "current": {
+        "newsletter": true,
+        "nickname": "Mali"
+      }
+    },
+    "input": {
+      "body": "{\"nickname\":\"\"}"
+    },
+    "want": {
+      "settings": {
+        "newsletter": true,
+        "nickname": ""
+      }
+    }
+  },
+  {
+    "name": "omitted_nickname_stays_null",
+    "fixture": {
+      "current": {
+        "newsletter": true,
+        "nickname": null
+      }
+    },
+    "input": {
+      "body": "{\"newsletter\":false}"
+    },
+    "want": {
+      "settings": {
+        "newsletter": false,
+        "nickname": null
+      }
+    }
+  },
+  {
+    "name": "rejects_a_string_instead_of_a_boolean",
+    "fixture": {
+      "current": {
+        "newsletter": true,
+        "nickname": "Mali"
+      }
+    },
+    "input": {
+      "body": "{\"newsletter\":\"false\"}"
+    },
+    "want_error": true
+  },
+  {
+    "name": "rejects_malformed_json",
+    "fixture": {
+      "current": {
+        "newsletter": true,
+        "nickname": "Mali"
+      }
+    },
+    "input": {
+      "body": "{\"nickname\":"
+    },
+    "want_error": true
   }
 ]

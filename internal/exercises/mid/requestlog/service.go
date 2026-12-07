@@ -35,7 +35,8 @@ func NewService(repo *Repository) *Service {
 // Run is the entry point for the request id and access log exercise.
 //
 // TODO: Use the supplied or generated request ID in the handler context, response, and
-// access log. Log the actual status. A local httptest request can drive the middleware
+// access log. Log the request method, URL path without the query string, and actual
+// status, including the implicit 200 when the handler just writes a body. Use httptest
 // without touching the app router.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
 	return Output{}, ErrNotImplemented

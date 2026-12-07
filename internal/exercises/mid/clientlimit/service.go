@@ -28,9 +28,10 @@ func NewService(repo *Repository) *Service {
 
 // Run is the entry point for the per-client token bucket exercise.
 //
-// TODO: Give each client a separate bucket and refill to the configured capacity. Drive
-// time using the fixture offsets. Report 200 for allowed requests and 429 for denied
-// requests.
+// TODO: Give each client a full bucket on first use and track its own refill clock.
+// Refill up to the configured capacity. Denied requests must not reset the clock.
+// Drive time using the fixture offsets. Report 200 for allowed requests and 429 for
+// denied requests.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
 	return Output{}, ErrNotImplemented
 }

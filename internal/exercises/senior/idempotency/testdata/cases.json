@@ -94,5 +94,128 @@
       ],
       "created": 2
     }
+  },
+  {
+    "name": "replay_still_returns_the_original_order_after_another_key",
+    "fixture": {
+      "order_ids": [
+        "o11",
+        "o12",
+        "o13"
+      ]
+    },
+    "input": {
+      "batches": [
+        [
+          {
+            "key": "first",
+            "sku": "A",
+            "qty": 1
+          }
+        ],
+        [
+          {
+            "key": "second",
+            "sku": "A",
+            "qty": 1
+          }
+        ],
+        [
+          {
+            "key": "first",
+            "sku": "A",
+            "qty": 1
+          },
+          {
+            "key": "first",
+            "sku": "A",
+            "qty": 1
+          }
+        ]
+      ]
+    },
+    "want": {
+      "responses": [
+        [
+          {
+            "status": 201,
+            "order_id": "o11"
+          }
+        ],
+        [
+          {
+            "status": 201,
+            "order_id": "o12"
+          }
+        ],
+        [
+          {
+            "status": 201,
+            "order_id": "o11"
+          },
+          {
+            "status": 201,
+            "order_id": "o11"
+          }
+        ]
+      ],
+      "created": 2
+    }
+  },
+  {
+    "name": "a_conflict_does_not_replace_the_original_payload_or_order",
+    "fixture": {
+      "order_ids": [
+        "o9",
+        "o10"
+      ]
+    },
+    "input": {
+      "batches": [
+        [
+          {
+            "key": "k1",
+            "sku": "A",
+            "qty": 1
+          }
+        ],
+        [
+          {
+            "key": "k1",
+            "sku": "B",
+            "qty": 1
+          }
+        ],
+        [
+          {
+            "key": "k1",
+            "sku": "A",
+            "qty": 1
+          }
+        ]
+      ]
+    },
+    "want": {
+      "responses": [
+        [
+          {
+            "status": 201,
+            "order_id": "o9"
+          }
+        ],
+        [
+          {
+            "status": 409
+          }
+        ],
+        [
+          {
+            "status": 201,
+            "order_id": "o9"
+          }
+        ]
+      ],
+      "created": 1
+    }
   }
 ]

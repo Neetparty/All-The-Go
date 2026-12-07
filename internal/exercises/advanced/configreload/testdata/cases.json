@@ -54,5 +54,65 @@
       "rejected": 1,
       "observed_mixed": false
     }
+  },
+  {
+    "name": "invalid_attempt_limit_rejects_the_entire_snapshot",
+    "fixture": {
+      "initial": {
+        "timeout_ms": 100,
+        "max_attempts": 2
+      }
+    },
+    "input": {
+      "updates": [
+        {
+          "timeout_ms": 450,
+          "max_attempts": 0
+        }
+      ],
+      "readers": 4
+    },
+    "want": {
+      "current": {
+        "timeout_ms": 100,
+        "max_attempts": 2
+      },
+      "rejected": 1,
+      "observed_mixed": false
+    }
+  },
+  {
+    "name": "accepts_a_valid_update_after_a_rejected_snapshot",
+    "fixture": {
+      "initial": {
+        "timeout_ms": 100,
+        "max_attempts": 2
+      }
+    },
+    "input": {
+      "updates": [
+        {
+          "timeout_ms": 250,
+          "max_attempts": 3
+        },
+        {
+          "timeout_ms": 800,
+          "max_attempts": -1
+        },
+        {
+          "timeout_ms": 500,
+          "max_attempts": 6
+        }
+      ],
+      "readers": 10
+    },
+    "want": {
+      "current": {
+        "timeout_ms": 500,
+        "max_attempts": 6
+      },
+      "rejected": 1,
+      "observed_mixed": false
+    }
   }
 ]

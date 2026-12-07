@@ -52,5 +52,100 @@
         "SKU-A": 2
       }
     }
+  },
+  {
+    "name": "empty_stock_never_goes_negative",
+    "fixture": {
+      "stock": {
+        "SKU-A": 0
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "sku": "SKU-A",
+          "qty": 1
+        },
+        {
+          "sku": "SKU-A",
+          "qty": 1
+        }
+      ]
+    },
+    "want": {
+      "succeeded": 0,
+      "insufficient": 2,
+      "stock": {
+        "SKU-A": 0
+      }
+    }
+  },
+  {
+    "name": "reservations_do_not_debit_a_different_sku",
+    "fixture": {
+      "stock": {
+        "SKU-A": 2,
+        "SKU-B": 4
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "sku": "SKU-A",
+          "qty": 2
+        },
+        {
+          "sku": "SKU-B",
+          "qty": 1
+        },
+        {
+          "sku": "SKU-A",
+          "qty": 2
+        },
+        {
+          "sku": "SKU-B",
+          "qty": 2
+        }
+      ]
+    },
+    "want": {
+      "succeeded": 3,
+      "insufficient": 1,
+      "stock": {
+        "SKU-A": 0,
+        "SKU-B": 1
+      }
+    }
+  },
+  {
+    "name": "reservation_uses_quantity_not_request_count",
+    "fixture": {
+      "stock": {
+        "SKU-A": 4
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "sku": "SKU-A",
+          "qty": 2
+        },
+        {
+          "sku": "SKU-A",
+          "qty": 2
+        },
+        {
+          "sku": "SKU-A",
+          "qty": 2
+        }
+      ]
+    },
+    "want": {
+      "succeeded": 2,
+      "insufficient": 1,
+      "stock": {
+        "SKU-A": 0
+      }
+    }
   }
 ]

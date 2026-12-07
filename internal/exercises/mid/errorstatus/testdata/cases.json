@@ -36,5 +36,29 @@
       "status": 500,
       "error": "internal_error"
     }
+  },
+  {
+    "name": "unwrapped_not_found",
+    "fixture": {
+      "kind": "not_found"
+    },
+    "input": {},
+    "want": {
+      "status": 404,
+      "error": "not_found"
+    }
+  },
+  {
+    "name": "unrelated_error_text_does_not_change_its_kind",
+    "fixture": {
+      "kind": "unexpected",
+      "message": "report contains not_found and conflict",
+      "wrapped": true
+    },
+    "input": {},
+    "want": {
+      "status": 500,
+      "error": "internal_error"
+    }
   }
 ]

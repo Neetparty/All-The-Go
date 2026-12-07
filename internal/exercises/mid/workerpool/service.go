@@ -32,8 +32,9 @@ func NewService(repo *Repository) *Service {
 // Run is the entry point for the bounded worker pool exercise.
 //
 // TODO: Run at most the requested number of jobs concurrently and preserve input order
-// in results. Use channels to make B finish before A, and capture the maximum active
-// workers without timing assumptions.
+// in results. When both slow and fast jobs are configured, use channels to make the
+// fast job finish first. Empty fixture job IDs disable that behavior. Measure active
+// workers without timing assumptions. An empty batch returns an empty result list.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
 	return Output{}, ErrNotImplemented
 }

@@ -26,9 +26,10 @@ func NewService(repo *Repository) *Service {
 
 // Run is the entry point for the upstream deadline and cancellation exercise.
 //
-// TODO: Call a local httptest upstream with a request deadline. Return a successful
-// response or 504. In the blocking fixture, the upstream should wait on its request
-// context and report that cancellation was observed.
+// TODO: Call a local httptest upstream with a request deadline. Decode a successful
+// response, map a non-2xx upstream response to 502, and map an expired deadline to 504.
+// In the blocking fixture, the upstream should wait on its request context and report
+// that cancellation was observed.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
 	return Output{}, ErrNotImplemented
 }

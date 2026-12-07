@@ -38,5 +38,45 @@
     "want": {
       "status": 413
     }
+  },
+  {
+    "name": "empty_upload_has_a_valid_checksum",
+    "fixture": {
+      "max_bytes": 4
+    },
+    "input": {
+      "body": ""
+    },
+    "want": {
+      "status": 200,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "utf8_uses_bytes_at_the_limit",
+    "fixture": {
+      "max_bytes": 4
+    },
+    "input": {
+      "body": "éé"
+    },
+    "want": {
+      "status": 200,
+      "size": 4,
+      "sha256": "f13c007a1d8e6e1300b5957a143810cdd3555825466cf5d2617b1ac2fd8bd76b"
+    }
+  },
+  {
+    "name": "utf8_is_rejected_when_bytes_exceed_the_limit",
+    "fixture": {
+      "max_bytes": 4
+    },
+    "input": {
+      "body": "ééé"
+    },
+    "want": {
+      "status": 413
+    }
   }
 ]

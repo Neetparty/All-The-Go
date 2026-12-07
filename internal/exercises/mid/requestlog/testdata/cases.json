@@ -64,5 +64,48 @@
         "status": 503
       }
     }
+  },
+  {
+    "name": "captures_implicit_http_200",
+    "fixture": {
+      "generated_id": "generated-1",
+      "handler_status": 0
+    },
+    "input": {
+      "method": "GET",
+      "path": "/ready"
+    },
+    "want": {
+      "response_id": "generated-1",
+      "handler_id": "generated-1",
+      "log": {
+        "request_id": "generated-1",
+        "method": "GET",
+        "path": "/ready",
+        "status": 200
+      }
+    }
+  },
+  {
+    "name": "logs_method_and_path_without_query",
+    "fixture": {
+      "generated_id": "must-not-replace-id",
+      "handler_status": 201
+    },
+    "input": {
+      "method": "POST",
+      "path": "/orders?source=test",
+      "request_id": "checkout-7"
+    },
+    "want": {
+      "response_id": "checkout-7",
+      "handler_id": "checkout-7",
+      "log": {
+        "request_id": "checkout-7",
+        "method": "POST",
+        "path": "/orders",
+        "status": 201
+      }
+    }
   }
 ]

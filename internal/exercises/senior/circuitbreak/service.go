@@ -38,7 +38,8 @@ func NewService(repo *Repository) *Service {
 // TODO: Use the fixture offsets as fake time. After the failure threshold, reject calls
 // until the cooldown. Hold the probe upstream response until other callers in that batch
 // have attempted entry; only one probe should reach upstream. UpstreamCalls is
-// cumulative.
+// cumulative. A successful call clears the consecutive failure count. A failed
+// probe restarts the cooldown from the time of that failure.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
 	return Output{}, ErrNotImplemented
 }

@@ -25,7 +25,8 @@ func NewService(repo *Repository) *Service {
 // Run is the entry point for the partial settings update exercise.
 //
 // TODO: Use the raw PATCH body to distinguish absent keys from explicit false and null.
-// Retain absent fields and clear nickname when it is null.
+// Retain absent fields and clear nickname only when it is null. Return an error on
+// malformed JSON or a value with the wrong type before applying any changes.
 func (s *Service) Run(ctx context.Context, input Input) (Output, error) {
 	return Output{}, ErrNotImplemented
 }

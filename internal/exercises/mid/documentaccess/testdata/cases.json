@@ -92,5 +92,42 @@
     "want": {
       "status": 404
     }
+  },
+  {
+    "name": "authenticate_before_looking_up_a_missing_document",
+    "fixture": {
+      "documents": {
+        "d1": {
+          "owner_id": "u1"
+        }
+      }
+    },
+    "input": {
+      "document_id": "d9",
+      "identity": null
+    },
+    "want": {
+      "status": 401
+    }
+  },
+  {
+    "name": "admin_cannot_read_a_document_that_does_not_exist",
+    "fixture": {
+      "documents": {
+        "d1": {
+          "owner_id": "u1"
+        }
+      }
+    },
+    "input": {
+      "document_id": "d9",
+      "identity": {
+        "user_id": "u3",
+        "admin": true
+      }
+    },
+    "want": {
+      "status": 404
+    }
   }
 ]

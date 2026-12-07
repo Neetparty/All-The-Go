@@ -69,5 +69,149 @@
         }
       ]
     }
+  },
+  {
+    "name": "concurrent_writers_only_advance_the_version_once",
+    "fixture": {
+      "notes": {
+        "n1": {
+          "text": "draft",
+          "version": 3
+        },
+        "n2": {
+          "text": "other draft",
+          "version": 3
+        }
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "client": "A",
+          "method": "GET",
+          "id": "n1"
+        },
+        {
+          "client": "B",
+          "method": "GET",
+          "id": "n1"
+        },
+        {
+          "client": "A",
+          "method": "PUT",
+          "id": "n1",
+          "if_match": "\"3\"",
+          "text": "accepted text",
+          "parallel_group": "simultaneous-writes"
+        },
+        {
+          "client": "B",
+          "method": "PUT",
+          "id": "n1",
+          "if_match": "\"3\"",
+          "text": "accepted text",
+          "parallel_group": "simultaneous-writes"
+        },
+        {
+          "client": "A",
+          "method": "GET",
+          "id": "n1"
+        }
+      ]
+    },
+    "want": {
+      "responses": [
+        {
+          "status": 200,
+          "etag": "\"3\"",
+          "text": "draft"
+        },
+        {
+          "status": 200,
+          "etag": "\"3\"",
+          "text": "draft"
+        },
+        {
+          "status": 200,
+          "etag": "\"4\"",
+          "text": "accepted text"
+        },
+        {
+          "status": 412
+        },
+        {
+          "status": 200,
+          "etag": "\"4\"",
+          "text": "accepted text"
+        }
+      ]
+    }
+  },
+  {
+    "name": "writing_one_note_does_not_change_another_notes_version",
+    "fixture": {
+      "notes": {
+        "n1": {
+          "text": "draft",
+          "version": 3
+        },
+        "n2": {
+          "text": "other draft",
+          "version": 3
+        }
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "client": "B",
+          "method": "GET",
+          "id": "n2"
+        },
+        {
+          "client": "A",
+          "method": "PUT",
+          "id": "n1",
+          "if_match": "\"3\"",
+          "text": "first change"
+        },
+        {
+          "client": "B",
+          "method": "GET",
+          "id": "n2"
+        },
+        {
+          "client": "B",
+          "method": "PUT",
+          "id": "n2",
+          "if_match": "\"3\"",
+          "text": "second change"
+        }
+      ]
+    },
+    "want": {
+      "responses": [
+        {
+          "status": 200,
+          "etag": "\"3\"",
+          "text": "other draft"
+        },
+        {
+          "status": 200,
+          "etag": "\"4\"",
+          "text": "first change"
+        },
+        {
+          "status": 200,
+          "etag": "\"3\"",
+          "text": "other draft"
+        },
+        {
+          "status": 200,
+          "etag": "\"4\"",
+          "text": "second change"
+        }
+      ]
+    }
   }
 ]

@@ -45,5 +45,107 @@
     "want": {
       "status": 502
     }
+  },
+  {
+    "name": "all_upstreams_succeed_and_return_dynamic_results",
+    "fixture": {
+      "profile": {
+        "status": 200,
+        "body": "{\"name\":\"Anan\"}"
+      },
+      "orders": {
+        "status": 200,
+        "body": "7"
+      },
+      "recommendations": {
+        "status": 200,
+        "body": "[\"p7\",\"p8\"]"
+      }
+    },
+    "input": {
+      "deadline_ms": 500
+    },
+    "want": {
+      "status": 200,
+      "profile": "Anan",
+      "orders": 7,
+      "recommendations": [
+        "p7",
+        "p8"
+      ]
+    }
+  },
+  {
+    "name": "orders_timeout_does_not_discard_recommendations",
+    "fixture": {
+      "profile": {
+        "status": 200,
+        "body": "{\"name\":\"Anan\"}"
+      },
+      "orders": {
+        "wait_for_cancel": true
+      },
+      "recommendations": {
+        "status": 200,
+        "body": "[\"p8\"]"
+      }
+    },
+    "input": {
+      "deadline_ms": 200
+    },
+    "want": {
+      "status": 200,
+      "profile": "Anan",
+      "orders_error": "timeout",
+      "recommendations": [
+        "p8"
+      ]
+    }
+  },
+  {
+    "name": "required_profile_timeout_rejects_partial_results",
+    "fixture": {
+      "profile": {
+        "wait_for_cancel": true
+      },
+      "orders": {
+        "status": 200,
+        "body": "7"
+      },
+      "recommendations": {
+        "status": 200,
+        "body": "[\"p8\"]"
+      }
+    },
+    "input": {
+      "deadline_ms": 200
+    },
+    "want": {
+      "status": 502
+    }
+  },
+  {
+    "name": "both_optional_timeouts_are_reported_separately",
+    "fixture": {
+      "profile": {
+        "status": 200,
+        "body": "{\"name\":\"Anan\"}"
+      },
+      "orders": {
+        "wait_for_cancel": true
+      },
+      "recommendations": {
+        "wait_for_cancel": true
+      }
+    },
+    "input": {
+      "deadline_ms": 200
+    },
+    "want": {
+      "status": 200,
+      "profile": "Anan",
+      "orders_error": "timeout",
+      "recommendations_error": "timeout"
+    }
   }
 ]
