@@ -1,5 +1,7 @@
 package logsummary
 
+import "strings"
+
 type Fixture struct {
 	Log string `json:"log"`
 }
@@ -11,4 +13,8 @@ type Repository struct {
 
 func NewRepository(fixture Fixture) *Repository {
 	return &Repository{fixture: fixture}
+}
+
+func (r *Repository) GetLog() *strings.Reader {
+	return strings.NewReader(r.fixture.Log)
 }

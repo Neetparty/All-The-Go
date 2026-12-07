@@ -4,8 +4,8 @@ Thirty independent exercises: 6 Starter, 12 Mid, 7 Advanced, and 5 Senior.
 They use in-memory fixtures, without changing the application's existing routes
 or requiring PostgreSQL.
 
-**Progress: 5 of 30 complete.** The first five Starter exercises pass all 18
-fixture cases. The other 25 exercises still return `ErrNotImplemented`.
+**Progress: 6 of 30 complete.** All six Starter exercises pass their 21 fixture
+cases. The next exercise is [Order cursor pagination](mid/cursorpage).
 
 Review scores are out of 10 and consider correctness, edge cases, and code
 clarity. A dash means the exercise has not been reviewed yet.
@@ -49,7 +49,7 @@ routes in the main API.
 | 3 | [Product lookup](starter/productbyid) | 2 | Complete | 8.5/10 | Use `products[id]` with the map lookup boolean instead of scanning every product. |
 | 4 | [Configuration defaults](starter/configdefaults) | 4 | Complete | 7.5/10 | Reject `timeout <= 0` and add a test for `REQUEST_TIMEOUT=-1s`. |
 | 5 | [Shipping fee boundaries](starter/shippingfee) | 4 | Complete | 9.5/10 | Use a descriptive error for a negative subtotal, such as `subtotal must be non-negative`. |
-| 6 | [Streaming log summary](starter/logsummary) | 2 | Not started | — | — |
+| 6 | [Streaming log summary](starter/logsummary) | 3 | Complete | 8.5/10 | Match the level token exactly so `INFORMATION` is invalid. Check `scanner.Err()` so read failures do not look like success. |
 
 ## Mid
 
