@@ -4,9 +4,10 @@ Thirty independent exercises: 6 Starter, 12 Mid, 7 Advanced, and 5 Senior.
 They use in-memory fixtures, without changing the application's existing routes
 or requiring PostgreSQL.
 
-**Progress: 6 of 30 complete.** All six Starter exercises pass their 21 fixture
-cases. The next exercise is [Order cursor pagination](mid/cursorpage).
-The remaining 24 exercises have 125 cases covering normal paths, boundary
+**Progress: 7 of 30 complete.** The six Starter exercises and Order cursor
+pagination pass all 30 fixture cases. The next exercise is
+[Request ID and access log](mid/requestlog).
+The remaining 23 exercises have 119 cases covering normal paths, boundary
 conditions, and failures that can expose incorrect state or side effects.
 
 Review scores are out of 10 and consider correctness, edge cases, and code
@@ -58,7 +59,7 @@ to exercise the transport without registering routes in the main API.
 
 | # | Exercise | Cases | Status | Review score | Review notes |
 | --- | --- | ---: | --- | ---: | --- |
-| 7 | [Order cursor pagination](mid/cursorpage) | 6 | Not started | — | — |
+| 7 | [Order cursor pagination](mid/cursorpage) | 9 | Complete | 9/10 | Use a binary search over the sorted orders to avoid rescanning earlier orders on every page. |
 | 8 | [Request ID and access log](mid/requestlog) | 5 | Not started | — | — |
 | 9 | [Upstream deadline and cancellation](mid/upstreamtimeout) | 4 | Not started | — | — |
 | 10 | [Upstream GET retries](mid/readretry) | 8 | Not started | — | — |
