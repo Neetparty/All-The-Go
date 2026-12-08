@@ -108,9 +108,10 @@ go test -v ./internal/repository ./internal/handler
 service, repository, and test scaffolds. Each exercise includes fixtures that
 can be run without PostgreSQL or changes to the main router.
 
-All six Starter exercises are complete and pass their 21 fixture cases. The
-next exercise is [Order cursor pagination](internal/exercises/mid/cursorpage),
-the first exercise at the Mid level.
+Seven exercises are complete: all six Starter exercises and
+[Order cursor pagination](internal/exercises/mid/cursorpage). They pass all
+30 fixture cases. The next exercise is
+[Request ID and access log](internal/exercises/mid/requestlog).
 
 ```sh
 go test -v ./internal/exercises/starter/...
